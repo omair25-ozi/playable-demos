@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>10 errors that break Lovable and Supabase apps, and how to repair them</title>
+<meta name="description" content="permission denied for function is_admin, permission denied for table, new row violates row-level security policy, infinite recursion detected in policy, Database error saving new user, 404 after refresh: the cause and a tested repair for each.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231b1b22'/><path d='M8 17l5 5 11-12' fill='none' stroke='%236fe3a4' stroke-width='4'/></svg>">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:16px}body{margin:0;background:#f6f5f1;color:#1b1b22;font:17px/1.6 "Segoe UI",Roboto,Arial,sans-serif}main{max-width:860px;margin:auto;padding:44px 20px 70px}
+h1{font-size:clamp(29px,5vw,44px);line-height:1.13;margin:0 0 14px;text-wrap:balance}h2{font-size:23px;line-height:1.3;margin:0 0 10px;display:flex;gap:12px}h2 span{color:#0b6f3d;font-variant-numeric:tabular-nums}h3{font-size:16px;margin:18px 0 6px}p{margin:0 0 14px;max-width:44em}
+nav{margin:26px 0 8px}nav ol{margin:0;padding:0;list-style:none;border-top:1px solid #d5d1c6}nav a{display:flex;gap:12px;padding:11px 2px;border-bottom:1px solid #d5d1c6;color:inherit;text-decoration:none}nav a:hover{text-decoration:underline}nav b{color:#0b6f3d;min-width:1.2em;font-variant-numeric:tabular-nums}
+section{padding:34px 0 26px;border-bottom:1px solid #d5d1c6}.err{font:15px/1.5 Consolas,Menlo,monospace;color:#9d1529;overflow-wrap:anywhere;margin-bottom:16px}
+dl{display:grid;grid-template-columns:120px 1fr;gap:8px 18px;margin:0 0 18px}dt{font-weight:600}dd a{color:#0b5a33}dd{margin:0;max-width:40em}
+.code{position:relative;background:#1b1b22;border-radius:12px;margin:0 0 16px}pre{margin:0;padding:18px 90px 18px 18px;overflow-x:auto;color:#eceaf2;font:14.5px/1.6 Consolas,Menlo,monospace;border-radius:12px}.code button{position:absolute;top:10px;right:10px;font:600 14px "Segoe UI",Arial,sans-serif;min-height:34px;padding:4px 13px;border:1px solid #6b6878;border-radius:8px;background:#2b2a35;color:#fff;cursor:pointer}
+.ck{margin:0}.note{border:1px solid #cfcabd;background:#fff;border-radius:12px;padding:16px 18px;margin:22px 0}.note p:last-child{margin:0}a.b{display:inline-block;background:#1b1b22;color:#fff;text-decoration:none;padding:13px 22px;border-radius:9px;font-weight:600;margin:6px 10px 6px 0}a.c{color:#1b1b22;font-weight:600}
+a:focus-visible,button:focus-visible,pre:focus-visible{outline:3px solid #5a5cff;outline-offset:2px}@media(max-width:560px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:10px}pre{padding:54px 16px 16px;font-size:14px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body><main>
+<h1>10 errors that break Lovable and Supabase apps, and how to repair them</h1>
+<p>Find your error message, see why it happens and copy the repair. The names in the examples, like gallery_images or todos, are placeholders: use your own table names.</p>
+<nav aria-label="Errors on this page"><ol><li><a href="#is-admin"><b>1</b>Visitors see an empty gallery or list</a></li><li><a href="#table-grant"><b>2</b>A whole section is empty for visitors</a></li><li><a href="#insert-refused"><b>3</b>Adding something new is refused</a></li><li><a href="#recursion"><b>4</b>Teams or members never load</a></li><li><a href="#empty-list"><b>5</b>The list is empty and there is no error</a></li><li><a href="#fake-save"><b>6</b>It says &quot;Saved&quot;, but nothing changed</a></li><li><a href="#single"><b>7</b>A new user's page crashes</a></li><li><a href="#signup"><b>8</b>Nobody can sign up</a></li><li><a href="#leak"><b>9</b>Every customer can read every order</a></li><li><a href="#refresh"><b>10</b>Pages work from the menu, but a refresh says "Not Found"</a></li></ol></nav>
+<div class="note"><p><b>Before you change anything:</b> make a backup and try the repair on a copy or a test project first. SQL goes into the SQL editor of your Supabase project.</p><p>I produced errors 1 to 9 on purpose on a local PostgreSQL 19 with the real Supabase client and tested the repairs shown here (24 December 2026). It was not the Supabase cloud, so check the result in your own project. The rules in number 10 follow the hosts' own instructions.</p></div>
+<section id="is-admin"><h2><span>1</span>Visitors see an empty gallery or list</h2><p class="err">permission denied for function is_admin</p>
+<dl><dt>What you see</dt><dd>The page looks fine to you when you are signed in, but a visitor gets an empty section or a &quot;coming soon&quot; text.</dd><dt>Why</dt><dd>One rule on the table calls a helper function, often is_admin or has_role. Visitors lost the right to run that function, often after somebody followed a security warning. Postgres then refuses the whole request, even though another rule makes the rows public.</dd><dt>Repair</dt><dd>Let the admin rule apply to signed-in people only. Visitors then never touch the function. This is safer than giving visitors the right to run it.</dd></dl><div class="code"><button type="button" data-copy>Copy</button><pre tabindex="0" aria-label="SQL for repair 1"><code>drop policy &quot;Admins manage images&quot; on public.gallery_images;
+
+create policy &quot;Admins manage images&quot;
+  on public.gallery_images for all
+  to authenticated
+  using (public.is_admin())
+  with check (public.is_admin());</code></pre></div><p class="ck"><b>Check it:</b> Open the page in a private window. The public rows are back, hidden rows stay hidden, and only an admin can add or change rows.</p></section>
+<section id="table-grant"><h2><span>2</span>A whole section is empty for visitors</h2><p class="err">permission denied for table vendors</p>
+<dl><dt>What you see</dt><dd>Lists, cards or search results are missing for people who are not signed in, sometimes for everybody. The browser console shows a 401 or 403 answer.</dd><dt>Why</dt><dd>Two locks protect a table: first the right to use the table at all, then the row rules. Here the first lock is closed, so the rules are never even read. This error is more common now: Supabase announced that new tables no longer open to the app by themselves, for new projects from 30 May 2026 and for all projects from 30 October 2026. <a href="https://github.com/orgs/supabase/discussions/45329">Supabase: tables not exposed automatically</a></dd><dt>Repair</dt><dd>Switch the row rules on first, say which rows are public, and only then open the first lock. Never open a table that has no row rules.</dd></dl><div class="code"><button type="button" data-copy>Copy</button><pre tabindex="0" aria-label="SQL for repair 2"><code>alter table public.vendors enable row level security;
+
+create policy &quot;Everyone can see active vendors&quot;
+  on public.vendors for select
+  using (is_active = true);
+
+grant select on public.vendors to anon, authenticated;</code></pre></div><p class="ck"><b>Check it:</b> In a private window the active vendors are back, inactive ones stay hidden, and a visitor cannot change anything. If the page also loads linked tables, such as cities, they need the same three steps. Do not open a table that holds private columns like phone numbers of customers.</p></section>
+<section id="insert-refused"><h2><span>3</span>Adding something new is refused</h2><p class="err">new row violates row-level security policy for table &quot;todos&quot;</p>
+<dl><dt>What you see</dt><dd>The form is filled in correctly, but nothing is saved.</dd><dt>Why</dt><dd>The rule says a new row must belong to the signed-in person, but the app does not send the owner. The owner is empty, so the rule says no.</dd><dt>Repair</dt><dd>Let the database fill in the owner by itself. If the second line fails, you have old rows without an owner: give them one first.</dd></dl><div class="code"><button type="button" data-copy>Copy</button><pre tabindex="0" aria-label="SQL for repair 3"><code>alter table public.todos
+  alter column user_id set default auth.uid();
+
+alter table public.todos
+  alter column user_id set not null;</code></pre></div><p class="ck"><b>Check it:</b> Add a row while signed in. Then try to add one for another person's id: it must still be refused. Do not &quot;fix&quot; this error by switching row level security off.</p></section>
+<section id="recursion"><h2><span>4</span>Teams or members never load</h2><p class="err">infinite recursion detected in policy for relation &quot;team_members&quot;</p>
+<dl><dt>What you see</dt><dd>The team page stays empty or shows an error for everybody.</dd><dt>Why</dt><dd>The rule on the members table reads the members table to decide who may read it, so it asks itself again and again.</dd><dt>Repair</dt><dd>Move the lookup into a small function that runs with its owner's rights, and use that function in the rule.</dd></dl><div class="code"><button type="button" data-copy>Copy</button><pre tabindex="0" aria-label="SQL for repair 4"><code>create function public.my_team_ids()
+returns setof int
+language sql stable security definer
+set search_path = ''
+as $$
+  select team_id from public.team_members
+  where user_id = auth.uid()
+$$;
+
+revoke execute on function public.my_team_ids() from public, anon;
+grant execute on function public.my_team_ids() to authenticated;
+
+drop policy &quot;see my team&quot; on public.team_members;
+create policy &quot;see my team&quot;
+  on public.team_members for select
+  to authenticated
+  using (team_id in (select public.my_team_ids()));</code></pre></div><p class="ck"><b>Check it:</b> Sign in as two people from different teams. Each one sees their own team and nothing else. If your team ids are uuid, write uuid instead of int.</p></section>
+<section id="empty-list"><h2><span>5</span>The list is empty and there is no error</h2><p class="err">[]  (an empty answer, status 200)</p>
+<dl><dt>What you see</dt><dd>The rows are there in the table editor, but the app shows nothing.</dd><dt>Why</dt><dd>Row level security is on, but no rule allows reading. The database does not complain. It just returns no rows.</dd><dt>Repair</dt><dd>Add a rule for reading. Use &quot;true&quot; only for things the whole world may see, like products in a shop.</dd></dl><div class="code"><button type="button" data-copy>Copy</button><pre tabindex="0" aria-label="SQL for repair 5"><code>create policy &quot;Everyone can see products&quot;
+  on public.products for select
+  using (true);</code></pre></div><p class="ck"><b>Check it:</b> A visitor sees the products but still cannot change or delete them.</p></section>
+<section id="fake-save"><h2><span>6</span>It says &quot;Saved&quot;, but nothing changed</h2><p class="err">no error at all  (status 204)</p>
+<dl><dt>What you see</dt><dd>You change your profile and get a green message. After a reload the old text is back.</dd><dt>Why</dt><dd>There is no rule for changing rows, so the update touches zero rows. That does not count as an error, and the app shows success anyway.</dd><dt>Repair</dt><dd>Add the missing rule. In the app, ask for the changed row and show an error when none comes back.</dd></dl><div class="code"><button type="button" data-copy>Copy</button><pre tabindex="0" aria-label="SQL for repair 6"><code>create policy &quot;change own&quot;
+  on public.profiles for update
+  to authenticated
+  using (auth.uid() = id)
+  with check (auth.uid() = id);</code></pre></div><div class="code"><button type="button" data-copy>Copy</button><pre tabindex="0" aria-label="App code for repair 6"><code>const { data, error } = await supabase
+  .from('profiles').update({ city }).eq('id', user.id).select();
+
+if (error || data.length === 0) showError('Not saved');
+else showSuccess('Saved');</code></pre></div><p class="ck"><b>Check it:</b> Save, reload, look again. Then try to change another person's row: it must change nothing.</p></section>
+<section id="single"><h2><span>7</span>A new user's page crashes</h2><p class="err">Cannot coerce the result to a single JSON object</p>
+<dl><dt>What you see</dt><dd>Old accounts work. A new account gets an error or a page that loads forever.</dd><dt>Why</dt><dd>The app asks for exactly one row with .single(), but a new user has no row yet.</dd><dt>Repair</dt><dd>Use .maybeSingle() and handle &quot;nothing there yet&quot;.</dd></dl><div class="code"><button type="button" data-copy>Copy</button><pre tabindex="0" aria-label="App code for repair 7"><code>const { data, error } = await supabase
+  .from('settings').select().maybeSingle();
+
+const theme = data?.theme ?? 'light';</code></pre></div><p class="ck"><b>Check it:</b> Test with a brand new account, not only with your own.</p></section>
+<section id="signup"><h2><span>8</span>Nobody can sign up</h2><p class="err">Database error saving new user</p>
+<dl><dt>What you see</dt><dd>The sign-up form fails for new people, while old accounts still work.</dd><dt>Why</dt><dd>A trigger creates the profile when somebody signs up. If it cannot fill a required field, for example a name that the form never sent, the whole sign-up is cancelled.</dd><dt>Repair</dt><dd>Give the trigger a value to fall back on.</dd></dl><div class="code"><button type="button" data-copy>Copy</button><pre tabindex="0" aria-label="SQL for repair 8"><code>create or replace function public.handle_new_user()
+returns trigger
+language plpgsql security definer
+set search_path = ''
+as $$
+begin
+  insert into public.profiles (id, full_name)
+  values (
+    new.id,
+    coalesce(new.raw_user_meta_data -&gt;&gt; 'full_name',
+             split_part(new.email, '@', 1),
+             'New user')
+  );
+  return new;
+end $$;</code></pre></div><p class="ck"><b>Check it:</b> Sign up once with a name and once without.</p></section>
+<section id="leak"><h2><span>9</span>Every customer can read every order</h2><p class="err">no error at all  (this one is a data leak)</p>
+<dl><dt>What you see</dt><dd>Nothing. The app looks perfect, because the screen filters the list. Anybody who is signed in can still ask the database for all orders.</dd><dt>Why</dt><dd>The rule is called &quot;Users can view orders&quot;, but it says &quot;true&quot;, which means every order.</dd><dt>Repair</dt><dd>Tie each row to its owner.</dd></dl><div class="code"><button type="button" data-copy>Copy</button><pre tabindex="0" aria-label="SQL for repair 9"><code>drop policy &quot;Users can view orders&quot; on public.orders;
+
+create policy &quot;Users can view own orders&quot;
+  on public.orders for select
+  to authenticated
+  using (auth.uid() = user_id);</code></pre></div><p class="ck"><b>Check it:</b> Make two test accounts with one order each. Each account must get exactly one order back, also when the app asks for all of them.</p></section>
+<section id="refresh"><h2><span>10</span>Pages work from the menu, but a refresh says "Not Found"</h2><p class="err">404 Not Found</p>
+<dl><dt>What you see</dt><dd>The menu opens your Store page. Refresh it, share the link or come from Google, and the page is gone.</dd><dt>Why</dt><dd>The app builds its pages in the browser. The web host looks for a real file called "store" and does not find one.</dd><dt>Repair</dt><dd>Tell the host to answer every unknown address with index.html. It must be a rewrite, not a redirect.</dd></dl>
+<h3>Netlify: the file public/_redirects</h3><div class="code"><button type="button" data-copy>Copy</button><pre tabindex="0" aria-label="Netlify rule"><code>/*  /index.html  200</code></pre></div><h3>Vercel: the file vercel.json</h3><div class="code"><button type="button" data-copy>Copy</button><pre tabindex="0" aria-label="Vercel rule"><code>{
+  &quot;rewrites&quot;: [
+    { &quot;source&quot;: &quot;/(.*)&quot;, &quot;destination&quot;: &quot;/index.html&quot; }
+  ]
+}</code></pre></div><h3>Render: your static site, Redirects/Rewrites</h3><div class="code"><button type="button" data-copy>Copy</button><pre tabindex="0" aria-label="Render rule"><code>Source:       /*
+Destination:  /index.html
+Action:       Rewrite</code></pre></div><p class="ck"><b>Check it:</b> open an inner page directly in a private window and refresh it.</p></section>
+<section><h2>Still stuck?</h2><p>I repair apps made with AI tools for a fixed price. I repeat the bug first, fix the cause, and test it with two separate users so that nobody can see another person's data. I work with Claude Code and my own tests.</p><a class="b" href="https://www.upwork.com/services/product/development-it-your-lovable-bolt-or-replit-app-bugs-fixed-and-tested-on-phone-and-pc-2135986770092506103">See packages on Upwork</a><a class="c" href="./">Try a broken app and its repaired version</a><p style="margin-top:18px">Mohammed Omair</p></section>
+</main><script>document.addEventListener('click',function(ev){var b=ev.target.closest('[data-copy]');if(!b)return;var t=b.parentNode.querySelector('code').textContent,ok=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)},sel=function(){var r=document.createRange();r.selectNodeContents(b.parentNode.querySelector('code'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected'};navigator.clipboard?navigator.clipboard.writeText(t).then(ok,sel):sel()});</script></body></html>
