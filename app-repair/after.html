@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corner Cuts demo: after the repair</title>
+<link rel="icon" href="data:,">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: #f4f1ea; color: #22201c; }
+  header { background: #22201c; color: #fff; padding: 18px 28px; font-size: 24px; font-weight: 700; }
+  /* FIX 1: the layout was a fixed 980px wide, so phones cut it off */
+  main { max-width: 980px; margin: 24px auto; padding: 0 16px; display: grid; grid-template-columns: minmax(0, 600fr) minmax(0, 340fr); gap: 40px; }
+  @media (max-width: 760px) {
+    main { grid-template-columns: minmax(0, 1fr); gap: 16px; margin: 14px auto; padding: 0 12px; }
+    header { padding: 14px 16px; font-size: 21px; }
+    main .card { padding: 16px; }
+    .services { grid-template-columns: 1fr !important; }
+  }
+  .card { background: #fff; border-radius: 14px; padding: 24px; }
+  h2 { margin: 0 0 14px; font-size: 20px; }
+  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+  .service, .slot { border: 2px solid #ddd6c8; border-radius: 10px; padding: 12px; background: #fff; color: inherit; font: inherit; cursor: pointer; text-align: left; min-height: 48px; }
+  .service.on, .slot.on { border-color: #c4552d; background: #fdf1ec; }
+  .slot:disabled { opacity: .45; cursor: not-allowed; text-decoration: line-through; }
+  .slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 8px 0 20px; }
+  label { display: block; font-size: 14px; margin: 12px 0 6px; }
+  input { width: 100%; padding: 12px; border: 2px solid #ddd6c8; border-radius: 10px; font: inherit; }
+  .total { font-size: 28px; font-weight: 700; margin: 18px 0; }
+  #book { width: 100%; padding: 15px; border: 0; border-radius: 10px; background: #b84a24; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  :focus-visible { outline: 3px solid #22201c; outline-offset: 2px; }
+  #msg { min-height: 24px; margin-top: 12px; font-weight: 600; }
+  #msg.bad { color: #a3190f; } #msg.good { color: #17663a; }
+  li { margin: 8px 0; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header>Corner Cuts</header>
+<main>
+  <section class="card">
+    <h2>Choose a service</h2>
+    <div class="services" id="services"></div>
+    <h2>Choose a day and time</h2>
+    <input type="date" id="date" aria-label="Day">
+    <div class="slots" id="slots"></div>
+    <label for="name">Your name</label><input id="name" autocomplete="name">
+    <label for="tel">Phone (optional)</label><input id="tel" type="tel" autocomplete="tel">
+  </section>
+  <aside class="card">
+    <h2>Your booking</h2>
+    <div id="summary">Pick a service</div>
+    <div class="total" id="total">Total: $0</div>
+    <button id="book">Book now</button>
+    <div id="msg" role="status"></div>
+    <h2 style="margin-top:26px">Booked</h2>
+    <ul id="list"></ul>
+  </aside>
+</main>
+<script>
+const services = [
+  { name: 'Haircut', price: 25 },          // FIX 2: prices are numbers, so the total is no longer NaN
+  { name: 'Beard trim', price: 15 },
+  { name: 'Haircut + beard', price: 35 }
+];
+const times = ['10:00', '11:00', '12:00', '14:00', '15:00', '16:00', '17:00', '18:00'];
+const bookingFee = 2;
+const STORE = 'corner-cuts-bookings';
+let service = null, slot = null;
+const $ = id => document.getElementById(id);
+
+// FIX 3: bookings are saved, so a page refresh does not lose them
+function load() {
+  try { const v = JSON.parse(localStorage.getItem(STORE)); return Array.isArray(v) ? v : []; }
+  catch { return []; }
+}
+function save() { try { localStorage.setItem(STORE, JSON.stringify(bookings)); } catch { /* private mode: keep going */ } }
+const bookings = load();
+
+const pad = n => String(n).padStart(2, '0');
+function today() { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function isPast(date, time) { return new Date(date + 'T' + time) <= new Date(); }
+function isTaken(date, time) { return bookings.some(b => b.date === date && b.slot === time); }
+function say(text, good) { $('msg').textContent = text; $('msg').className = good ? 'good' : 'bad'; }
+
+function drawServices() {
+  $('services').textContent = '';
+  services.forEach(s => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'service' + (service === s ? ' on' : '');
+    b.setAttribute('aria-pressed', service === s);
+    const n = document.createElement('b'); n.textContent = s.name;
+    b.append(n, document.createElement('br'), '$' + s.price);
+    b.onclick = () => { service = s; drawServices(); drawTotal(); };
+    $('services').appendChild(b);
+  });
+}
+function drawSlots() {
+  const date = $('date').value;
+  $('slots').textContent = '';
+  times.forEach(t => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    // FIX 4: times that are already booked or in the past cannot be chosen
+    b.disabled = !!date && (isPast(date, t) || isTaken(date, t));
+    if (b.disabled && slot === t) slot = null;
+    b.className = 'slot' + (slot === t ? ' on' : '');
+    b.setAttribute('aria-pressed', slot === t);
+    b.textContent = t;
+    b.onclick = () => { slot = t; drawSlots(); };
+    $('slots').appendChild(b);
+  });
+}
+function drawTotal() {
+  $('summary').textContent = service ? service.name : 'Pick a service';
+  $('total').textContent = 'Total: $' + (service ? service.price + bookingFee : 0);
+}
+function drawList() {
+  $('list').textContent = '';
+  bookings.forEach(b => {
+    const li = document.createElement('li');
+    li.textContent = b.date + ' ' + b.slot + ' ' + b.name;
+    $('list').appendChild(li);
+  });
+}
+$('date').min = today();
+$('date').onchange = drawSlots;
+$('book').onclick = () => {
+  const date = $('date').value, name = $('name').value.trim();
+  const phone = $('tel').value.trim();      // FIX 5: the code looked for a field that did not exist, so the button did nothing
+  // FIX 6: an empty form was accepted; now each missing part is explained
+  if (!service) return say('Please choose a service.');
+  if (!date) return say('Please choose a day.');
+  if (!slot) return say('Please choose a time.');
+  if (!name) return say('Please write your name.');
+  if (isPast(date, slot)) { drawSlots(); return say('That time is already over. Please choose a later one.'); }
+  if (isTaken(date, slot)) { drawSlots(); return say('That time was just taken. Please choose another one.'); }
+  const total = service.price + bookingFee;
+  bookings.push({ service: service.name, date, slot, name, phone, total });
+  save();
+  say('Booked: ' + service.name + ', ' + date + ' at ' + slot + '. Total $' + total + '.', true);
+  slot = null;
+  drawSlots(); drawList();
+};
+drawServices(); drawSlots(); drawList();
+</script>
+</body>
+</html>

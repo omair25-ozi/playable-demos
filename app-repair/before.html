@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Corner Cuts demo: before the repair</title>
+<link rel="icon" href="data:,">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: #f4f1ea; color: #22201c; }
+  header { background: #22201c; color: #fff; padding: 18px 28px; font-size: 24px; font-weight: 700; }
+  main { width: 980px; margin: 24px auto; display: grid; grid-template-columns: 600px 340px; gap: 40px; }
+  .card { background: #fff; border-radius: 14px; padding: 24px; }
+  h2 { margin: 0 0 14px; font-size: 20px; }
+  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+  .service, .slot { border: 2px solid #ddd6c8; border-radius: 10px; padding: 12px; background: #fff; font: inherit; cursor: pointer; text-align: left; }
+  .service.on, .slot.on { border-color: #c4552d; background: #fdf1ec; }
+  .slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 8px 0 20px; }
+  label { display: block; font-size: 14px; margin: 12px 0 6px; }
+  input { width: 100%; padding: 12px; border: 2px solid #ddd6c8; border-radius: 10px; font: inherit; }
+  .total { font-size: 28px; font-weight: 700; margin: 18px 0; }
+  #book { width: 100%; padding: 15px; border: 0; border-radius: 10px; background: #c4552d; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  li { margin: 8px 0; }
+</style>
+</head>
+<body>
+<header>Corner Cuts</header>
+<main>
+  <section class="card">
+    <h2>Choose a service</h2>
+    <div class="services" id="services"></div>
+    <h2>Choose a day and time</h2>
+    <input type="date" id="date">
+    <div class="slots" id="slots"></div>
+    <label>Your name</label><input id="name">
+    <label>Phone (optional)</label><input id="tel">
+  </section>
+  <aside class="card">
+    <h2>Your booking</h2>
+    <div id="summary">Pick a service</div>
+    <div class="total" id="total">Total: $0</div>
+    <button id="book">Book now</button>
+    <div id="msg"></div>
+    <h2 style="margin-top:26px">Booked</h2>
+    <ul id="list"></ul>
+  </aside>
+</main>
+<script>
+const services = [
+  { name: 'Haircut', price: '$25' },
+  { name: 'Beard trim', price: '$15' },
+  { name: 'Haircut + beard', price: '$35' }
+];
+const times = ['10:00', '11:00', '12:00', '14:00', '15:00', '16:00', '17:00', '18:00'];
+const bookingFee = 2;
+let service = null, slot = null;
+const bookings = [];
+const $ = id => document.getElementById(id);
+
+function drawServices() {
+  $('services').innerHTML = '';
+  services.forEach(s => {
+    const b = document.createElement('button');
+    b.className = 'service' + (service === s ? ' on' : '');
+    b.innerHTML = '<b>' + s.name + '</b><br>' + s.price;
+    b.onclick = () => { service = s; drawServices(); drawTotal(); };
+    $('services').appendChild(b);
+  });
+}
+function drawSlots() {
+  $('slots').innerHTML = '';
+  times.forEach(t => {
+    const b = document.createElement('button');
+    b.className = 'slot' + (slot === t ? ' on' : '');
+    b.textContent = t;
+    b.onclick = () => { slot = t; drawSlots(); };
+    $('slots').appendChild(b);
+  });
+}
+function drawTotal() {
+  $('summary').textContent = service.name;
+  $('total').textContent = 'Total: $' + (Number(service.price) + bookingFee);
+}
+function drawList() {
+  $('list').innerHTML = bookings.map(b => '<li>' + b.date + ' ' + b.slot + ' ' + b.name + '</li>').join('');
+}
+$('book').onclick = () => {
+  const phone = $('phone').value.trim();
+  bookings.push({ service: service.name, date: $('date').value, slot, name: $('name').value, phone });
+  $('msg').textContent = 'Booked!';
+  drawList();
+};
+drawServices(); drawSlots();
+</script>
+</body>
+</html>

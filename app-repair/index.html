@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>A broken web app, before and after the repair | Mohammed Omair</title>
+<meta name="description" content="Try a small booking app with six real bugs, then try the repaired version.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231b1b22'/><path d='M8 17l5 5 11-12' fill='none' stroke='%236fe3a4' stroke-width='4'/></svg>">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f1;color:#1b1b22;font:17px/1.55 "Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:1120px;margin:auto;padding:44px 20px 60px}h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin:0 0 12px;max-width:17em}h2{font-size:22px;margin:40px 0 8px}p{max-width:42em;margin:0 0 14px}
+.bar{display:flex;flex-wrap:wrap;gap:12px 26px;margin:28px 0 14px}.sw{display:flex;border:1px solid #bbb7ad;border-radius:10px;overflow:hidden;background:#fff}
+.sw button{font:inherit;font-weight:600;min-height:46px;padding:8px 20px;border:0;background:none;color:#1b1b22;cursor:pointer}.sw button+button{border-left:1px solid #bbb7ad}.sw button[aria-pressed=true]{background:#1b1b22;color:#fff}
+#before[aria-pressed=true]{background:#b3182f}#after[aria-pressed=true]{background:#0b6f3d}
+.view{border:3px solid #b3182f;border-radius:16px;overflow:hidden;background:#fff;max-width:100%;transition:none}.view.ok{border-color:#0b6f3d}.view.phone{width:396px}iframe{display:block;width:100%;height:680px;border:0}
+table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid #dcd8ce}th{font-size:14px;color:#55535f}td:nth-child(2){color:#9d1529}td:nth-child(3){color:#0b6338}
+@media(max-width:640px){thead{display:none}tr{display:block;border-bottom:1px solid #dcd8ce;padding:10px 0}td{display:block;border:0;padding:3px 0}td:first-child{font-weight:600}td:nth-child(2)::before{content:"Before: "}td:nth-child(3)::before{content:"After: "}}
+a.b{display:inline-block;background:#1b1b22;color:#fff;text-decoration:none;padding:13px 22px;border-radius:9px;font-weight:600}a:focus-visible,button:focus-visible{outline:3px solid #5a5cff;outline-offset:2px}
+</style></head><body><main>
+<h1>Try it broken. Then try it fixed.</h1>
+<p>This is a small booking app for an invented barber shop. I built it myself and put in six bugs that often turn up in apps made with AI tools. Book a haircut in both versions and see the difference.</p>
+<div class="bar"><div class="sw" role="group" aria-label="Version"><button id="before" aria-pressed="true">Before</button><button id="after" aria-pressed="false">After</button></div>
+<div class="sw" role="group" aria-label="Screen size"><button id="phone" aria-pressed="false">Phone size</button><button id="pc" aria-pressed="true">Full width</button></div></div>
+<div class="view" id="view"><iframe id="app" src="before.html" title="Booking app before the repair"></iframe></div>
+<h2>What to try</h2>
+<table><thead><tr><th>Do this</th><th>Before</th><th>After</th></tr></thead><tbody>
+<tr><td>Pick a service</td><td>The total says $NaN</td><td>The total adds up, with the $2 booking fee</td></tr>
+<tr><td>Press Book now</td><td>Nothing happens</td><td>The booking is confirmed and listed</td></tr>
+<tr><td>Press Book now with an empty form</td><td>No message at all</td><td>It says what is missing</td></tr>
+<tr><td>Choose today and look at the times</td><td>Times that are already over can be picked</td><td>Past and booked times are crossed out</td></tr>
+<tr><td>Book, then reload this page</td><td>Nothing was saved</td><td>Your booking is still listed</td></tr>
+<tr><td>Switch to phone size</td><td>The page is cut off</td><td>Everything fits in one column</td></tr>
+</tbody></table>
+<h2>How I repair an app</h2>
+<p>I repeat the bug first, so we both know it is real. Then I fix the cause and test it with real clicks on phone and PC sizes. You get the fixed files and a plain English note on what changed. I work with Claude Code and my own tests.</p>
+<a class="b" href="https://www.fiverr.com/mlgomair">See packages on Fiverr</a>
+</main><script>
+(function(){var $=function(i){return document.getElementById(i)},v=$('view'),f=$('app');
+function press(on,off){$(on).setAttribute('aria-pressed','true');$(off).setAttribute('aria-pressed','false')}
+$('before').onclick=function(){press('before','after');v.classList.remove('ok');f.src='before.html';f.title='Booking app before the repair';history.replaceState(null,'','#before')};
+$('after').onclick=function(){press('after','before');v.classList.add('ok');f.src='after.html';f.title='Booking app after the repair';history.replaceState(null,'','#after')};
+$('phone').onclick=function(){press('phone','pc');v.classList.add('phone')};$('pc').onclick=function(){press('pc','phone');v.classList.remove('phone')};if(location.hash==='#after')$('after').click()})();
+</script></body></html>
