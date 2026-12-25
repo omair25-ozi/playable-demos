@@ -51,7 +51,7 @@ function draw(t){now=t;const on=ez(pr(t,2.1,3.1));g.drawImage(room,0,0);g.drawIm
  for(const p of taps){if(p.hit>=0)burst(p.x,p.y,t-p.t,34,p.t*7|0,300);else burst(p.x,p.y,t-p.t,20,p.t*9|0,210)}
  const q=3.5;g.save();g.shadowColor=`rgba(${LK.sh},.85)`;g.shadowBlur=16;
  text(D.head,540,352,'italic 600 52px Cormorant','#fff6e6',t,q,q+.8,{max:760});
- const big=(s,y,px,d,M)=>{const k=ez(pr(t,d,d+1.2));if(k<=0||!s)return;s=wide(s,'GreatVibes');g.save();g.beginPath();g.rect(110,y-px*1.05,860*k,px*1.7);g.clip();const f=fit([s],px,M);g.font=fontFor(s,f+'px GreatVibes');g.textAlign='center';g.direction=script(s)=='ar'?'rtl':'ltr';g.shadowBlur=22;const G=g.createLinearGradient(0,y-px*.7,0,y+px*.2);G.addColorStop(0,'#fffbe8');G.addColorStop(1,'#ffdc8e');g.fillStyle=G;g.fillText(s,540,y);g.fillText(s,540,y);g.restore()};
+ const big=(s,y,px,d,M)=>{const k=ez(pr(t,d,d+1.2));if(k<=0||!s)return;s=wide(s,'GreatVibes');g.save();g.beginPath();g.rect(110,y-px*1.25,860*k,px*2.1);g.clip();const f=fit([s],px,M),id='big'+y;g.font=fontFor(s,f+'px GreatVibes');g.textAlign='center';g.direction=script(s)=='ar'?'rtl':'ltr';if(COL)COL.push({id,s,raw:s,X:540,Y:y,font:g.font,big:true,w:g.measureText(s).width,max:M+2,ls:'',dir:g.direction});const LL=LAY[id]||{y,lines:[s],lh:0,px:f};if(LL.px!==f)g.font=g.font.replace(/[\d.]+px/,LL.px+'px');g.shadowBlur=22;const G=g.createLinearGradient(0,y-px*.7,0,y+px*.2);G.addColorStop(0,'#fffbe8');G.addColorStop(1,'#ffdc8e');g.fillStyle=G;for(let r=0;r<2;r++)LL.lines.forEach((l,i)=>g.fillText(l,540,LL.y+i*LL.lh));g.restore()};
  big(D.name,506,172,q+.5,760);big(D.what,636,118,q+1.1,760);
  text(D.line,540,712,'italic 600 42px Cormorant','#fff3e2',t,q+1.9,q+2.7,{max:730});
  rule(t,540,762,230,q+2.3,0,P.gold2);
