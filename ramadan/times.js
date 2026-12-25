@@ -9,7 +9,7 @@ function sun(j){const D=j-2451545,g=fix(357.529+.98560028*D,360),q=fix(280.459+.
 // clock rules changed in 2026 (IANA releases 2026b to 2026e); many phones and computers do not know them yet
 const FIXED={'America/Vancouver':-7,'America/Edmonton':-6,'America/Yellowknife':-6,'America/Inuvik':-6,'America/Winnipeg':-5,'Africa/Casablanca':0};
 function offset(tz,y,m,d){if(tz in FIXED&&(y>2026||y==2026&&m>=11))return FIXED[tz];if(typeof tz=='number')return tz;const t=Date.UTC(y,m-1,d,12),p=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'}).formatToParts(new Date(t)).reduce((o,x)=>(o[x.type]=+x.value,o),{});return (Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second)-t)/36e5}
-function day(o,y,m,d){const M=METHODS[o.method]||o.method,lat=o.lat,off=offset(o.tz,y,m,d),J=jd(y,m,d)-o.lng/360;
+function day(o,y,m,d){let M=METHODS[o.method]||o.method;if(o.method=='Makkah'&&y==2027&&!(m==2&&d>=8||m==3&&d<=9))M={...M,im:90};const lat=o.lat,off=offset(o.tz,y,m,d),J=jd(y,m,d)-o.lng/360;
  const noon=t=>fix(12-sun(J+t).eq,24),at=(ang,t,s)=>{const q=sun(J+t),x=(-sin(ang)-sin(q.dec)*sin(lat))/(cos(q.dec)*cos(lat));return Math.abs(x)>1?NaN:noon(t)+s*Math.acos(x)/D2R/15};
  const asr=(k,t)=>{const q=sun(J+t),a=-Math.atan(1/(k+tan(Math.abs(lat-q.dec))))/D2R;return at(a,t,1)};
  let r={fajr:5,sunrise:6,dhuhr:12,asr:15,maghrib:18,isha:19};for(let k=0;k<3;k++){const p=n=>(isNaN(r[n])?12:r[n])/24;r={fajr:at(M.f,p('fajr'),-1),sunrise:at(.833,p('sunrise'),-1),dhuhr:noon(p('dhuhr')),asr:asr(o.hanafi?2:1,p('asr')),maghrib:at(.833,p('maghrib'),1),isha:M.im?at(.833,p('maghrib'),1)+M.im/60:at(M.i,p('isha'),1)}}
