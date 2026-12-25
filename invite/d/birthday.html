@@ -51,13 +51,13 @@ function draw(t){now=t;const on=ez(pr(t,2.1,3.1));g.drawImage(room,0,0);g.drawIm
  for(const p of taps){if(p.hit>=0)burst(p.x,p.y,t-p.t,34,p.t*7|0,300);else burst(p.x,p.y,t-p.t,20,p.t*9|0,210)}
  const q=3.5;g.save();g.shadowColor=`rgba(${LK.sh},.85)`;g.shadowBlur=16;
  text(D.head,540,352,'italic 600 52px Cormorant','#fff6e6',t,q,q+.8,{max:760});
- const big=(s,y,px,d,M)=>{const k=ez(pr(t,d,d+1.2));if(k<=0||!s)return;g.save();g.beginPath();g.rect(110,y-px*1.05,860*k,px*1.7);g.clip();const f=fit([s],px,M);g.font=fontFor(s,f+'px GreatVibes');g.textAlign='center';g.direction=script(s)=='ar'?'rtl':'ltr';g.shadowBlur=22;const G=g.createLinearGradient(0,y-px*.7,0,y+px*.2);G.addColorStop(0,'#fffbe8');G.addColorStop(1,'#ffdc8e');g.fillStyle=G;g.fillText(s,540,y);g.fillText(s,540,y);g.restore()};
+ const big=(s,y,px,d,M)=>{const k=ez(pr(t,d,d+1.2));if(k<=0||!s)return;s=wide(s,'GreatVibes');g.save();g.beginPath();g.rect(110,y-px*1.05,860*k,px*1.7);g.clip();const f=fit([s],px,M);g.font=fontFor(s,f+'px GreatVibes');g.textAlign='center';g.direction=script(s)=='ar'?'rtl':'ltr';g.shadowBlur=22;const G=g.createLinearGradient(0,y-px*.7,0,y+px*.2);G.addColorStop(0,'#fffbe8');G.addColorStop(1,'#ffdc8e');g.fillStyle=G;g.fillText(s,540,y);g.fillText(s,540,y);g.restore()};
  big(D.name,506,172,q+.5,760);big(D.what,636,118,q+1.1,760);
  text(D.line,540,712,'italic 600 42px Cormorant','#fff3e2',t,q+1.9,q+2.7,{max:730});
  rule(t,540,762,230,q+2.3,0,P.gold2);
  text(D.day,540,840,'700 58px Cormorant','#ffffff',t,q+2.6,q+3.4,{max:740});
  text(D.time,540,912,'700 62px Cormorant','#ffe3a0',t,q+3,q+3.8,{max:700});
- (()=>{for(const z of [46,42,38,34]){const L=wrap(D.place||'',`600 ${z}px Cormorant`,610);if(L.length<3||z==34)return L.slice(0,3)}})().forEach((s,i,A)=>text(s,540,976+i*50+(script(s)=='ar'?18:0),`600 ${A.length>2?34:46}px Cormorant`,'#ffffff',t,q+3.5+i*.2,q+4.3+i*.2,{max:620}));
+ (()=>{for(const z of [46,42,38,34]){const L=wrap(D.place||'',`600 ${z}px Cormorant`,610);if(L.length<3||z==34)return L.slice(0,3)}})().forEach((s,i,A)=>text(s,540,976+i*(A.length>1&&A.some(x=>script(x)=='ar')?76:50)+(script(s)=='ar'?18:0),`600 ${A.length>2?34:46}px Cormorant`,'#ffffff',t,q+3.5+i*.2,q+4.3+i*.2,{max:620}));
  g.restore();
  if(D.reply){const k=ez(pr(t,q+4.4,q+5.2));if(k>0){g.save();g.globalAlpha=k;g.fillStyle=LK.sc;g.beginPath();g.roundRect(540-330,1740,660,84,42);g.fill();g.restore();text(D.reply,540,1796,'700 42px Cormorant','#ffffff',t,q+4.4,q+5.2,{max:600})}}}
 function onTap(x,y){let hit=-1,b=1e9;BAL.forEach((_,i)=>{if(popped(i,now))return;const [X,Y,r,,,p]=place(i,now);const d=Math.hypot(x-X,(y-Y)*.9);if(p>.9&&d<r*1.15&&d<b){b=d;hit=i}});const c=hit>=0?place(hit,now):0;taps.push({t:now,x:c?c[0]:x,y:c?c[1]:y,hit});if(taps.length>14)taps.shift()}
