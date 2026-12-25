@@ -1,0 +1,6 @@
+/* shared by all cards: line breaks for mixed scripts, and the name plate */
+function wrap(s,font,max){g.save();const w=s.split(' '),o=[];let l='';for(const x of w){const n=l?l+' '+x:x;g.font=fontFor(n,font);if(g.measureText(n).width>max&&l){o.push(l);l=x}else l=n}if(l)o.push(l);g.restore();return o}
+function plate(t,a){const p=ez(pr(t,a,a+.8));if(p>0){g.save();g.globalAlpha=p;g.translate(540,1700);g.scale(.94+.06*p,.94+.06*p);g.shadowColor='rgba(10,5,30,.5)';g.shadowBlur=30;g.fillStyle=P.plate;g.beginPath();g.roundRect(-380,-105,760,206,103);g.fill();g.shadowBlur=0;g.strokeStyle=P.gold;g.lineWidth=3;g.stroke();g.lineWidth=1.4;g.beginPath();g.roundRect(-368,-93,736,182,91);g.stroke();g.restore()}
+ text(D.from,540,1662,'italic 500 38px Cormorant','#ffeede',t,a+.5,a+1.2,{max:600});text(D.fam,540,1752,'78px GreatVibes','#fff3d0',t,a+.8,a+1.7,{max:640})}
+/* the wish. A name in another script gets its own line, because two writing directions in one line turn the words around */
+function lines(to,line,font,max){const c=line[0].toUpperCase()+line.slice(1);if(!to)return wrap(c,font,max);return /[^\u0000-\u024f\u2018\u2019]/.test(to)?[to,...wrap(c,font,max)]:wrap(`Dear ${to}, ${line}`,font,max)}
