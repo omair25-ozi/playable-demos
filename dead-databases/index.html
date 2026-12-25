@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The page loads. The database is gone. | A count of 613 small web apps</title>
+<meta name="description" content="In December 2026, 27% of 613 public web apps that name a Supabase database pointed to an address that no longer exists. See the numbers and check your own app.">
+<meta property="og:title" content="The page loads. The database is gone."><meta property="og:description" content="27% of 613 public web apps that use Supabase point to a database address that no longer exists. Check yours in five seconds.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231b1b22'/><path d='M9 10c0-5 14-5 14 0v12c0 5-14 5-14 0z' fill='none' stroke='%23fff' stroke-width='2.5' stroke-dasharray='5 3'/></svg>">
+<style>
+:root{--ink:#1b1b22;--soft:#55535f;--line:#dcd8ce;--bar:#257de0;--surface:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f6f5f1;color:var(--ink);font:17px/1.6 "Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:760px;margin:auto;padding:44px 20px 70px}h1{font-size:clamp(31px,6vw,48px);line-height:1.1;margin:0 0 16px;letter-spacing:-.01em}h2{font-size:24px;line-height:1.25;margin:52px 0 10px}p{margin:0 0 14px}.by{color:var(--soft);font-size:15px}
+a{color:#0b4fa3}.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.chart h3{font-size:18px;margin:0}.chart .sub{color:var(--soft);font-size:15px;margin:2px 0 18px}
+.cols{display:grid;grid-template-columns:repeat(6,1fr);height:230px;border-bottom:1.5px solid #8c8995;align-items:end}.c{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:default;border-radius:6px 6px 0 0}
+.c b{font-size:16px;margin-bottom:5px}.c i{display:block;width:24px;background:var(--bar);border-radius:4px 4px 0 0}.c:hover i,.c:focus-visible i{filter:brightness(.82)}.c:focus-visible{outline:3px solid #5a5cff;outline-offset:-3px}
+.x{display:grid;grid-template-columns:repeat(6,1fr);text-align:center;font-size:14px;color:var(--soft);line-height:1.3;padding-top:8px}.cap{text-align:center;font-size:14px;color:var(--soft);margin:4px 0 0}.tip{min-height:26px;margin:14px 0 0;font-size:15px}
+details{margin-top:12px}summary{cursor:pointer;font-size:15px}tr.sum td{font-weight:700}table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:9px 0 9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th:first-child,td:first-child{text-align:left;padding-left:0}th{font-size:14px;color:var(--soft);font-weight:600}
+label{font-weight:600;display:block;margin-bottom:6px}.row{display:flex;gap:10px;flex-wrap:wrap}input{flex:1 1 300px;min-width:0;min-height:50px;font:inherit;border:1.5px solid #8c8995;border-radius:9px;padding:0 14px;background:#fff;color:var(--ink)}
+button.go{min-height:50px;border:0;border-radius:9px;background:var(--ink);color:#fff;font:inherit;font-weight:600;padding:0 24px;cursor:pointer}input:focus-visible,button.go:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #5a5cff;outline-offset:2px}
+#out{margin:16px 0 0;padding:14px 16px;border-radius:9px;border-left:5px solid #8c8995;background:#f6f5f1}#out:empty{display:none}#out.bad{border-color:#b3182f;background:#fdf0f1}#out.ok{border-color:#0b6f3d;background:#eef8f1}#out strong{display:block}
+.small{font-size:15px;color:var(--soft)}ol,ul{padding-left:22px;margin:0 0 14px}li{margin-bottom:8px}
+</style></head><body><main>
+<h1>The page loads. The database is gone.</h1>
+<p>In December 2026 I went through a list of 9,536 public websites, most of them small apps and side projects. 7,308 opened normally. 613 of those name a Supabase database in the code of their home page.</p>
+<p><strong>For 168 of the 613, that database address no longer exists. That is 27%.</strong> The home page still opens. Whatever needs that database, such as sign-up or saved data, can't work.</p>
+<p class="by">Mohammed Omair, 25 December 2026. Measured with scripts written with Claude Code.</p>
+
+<h2>Check your own app</h2>
+<div class="card"><form id="f"><label for="u">Your Supabase project URL</label><div class="row"><input id="u" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://yourproject.supabase.co"><button class="go">Check it</button></div></form><div id="out" role="status"></div>
+<p class="small" style="margin:14px 0 0">You find it in your code or host settings as SUPABASE_URL, VITE_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_URL. The check asks the public name servers of Google and Cloudflare if the address exists. It sends the address and nothing else. Don't paste keys.</p></div>
+
+<h2>Older apps lose it more often</h2>
+<div class="card chart"><h3>Apps whose database address is gone</h3><p class="sub">Share by time since the app was posted on Hacker News (442 apps)</p>
+<div class="cols" id="cols"></div><div class="x" id="x"></div><p class="cap">Months since the post</p><p class="tip" id="tip" aria-live="polite"></p>
+<details><summary>Show the numbers</summary><table id="t"><thead><tr><th>Months since the post</th><th>Apps</th><th>Address gone</th><th>Share</th></tr></thead><tbody></tbody></table></details></div>
+
+<h2>It depends a lot on where you look</h2>
+<table><thead><tr><th>Group</th><th>Apps</th><th>Address gone</th><th>Share</th></tr></thead><tbody>
+<tr><td>Posted on Hacker News</td><td>442</td><td>83</td><td>19%</td></tr><tr><td>Listed in a project directory</td><td>109</td><td>38</td><td>35%</td></tr><tr><td>Linked from a GitHub repository made with Lovable</td><td>62</td><td>47</td><td>76%</td></tr>
+<tr class="sum"><td>All three</td><td>613</td><td>168</td><td>27%</td></tr></tbody></table>
+<p style="margin-top:16px">Apps on their own domain lose the database less often: 63 of 399, or 16%. On free addresses such as vercel.app or lovable.app it is 105 of 214, or 49%. That makes sense, because people keep an eye on what they pay for. But even with a paid domain it is about one in six.</p>
+
+<h2>Why it happens</h2>
+<p>Supabase <a href="https://supabase.com/docs/guides/platform/free-project-pausing">pauses a free project</a> after about seven days with little activity and tells the owner by email. The website lives somewhere else, for example on Vercel or Lovable, and stays online. Nobody who looks at the home page sees a difference. The first person to notice is a new user who can't sign up, and new users rarely write to say so.</p>
+<p>In a second test I opened the apps with a missing database in a real browser and pressed their own sign-in buttons, without typing anything. 164 of the 168 opened. In 34 of them the page called the missing database by itself while loading, and it failed. In another 13 it failed as soon as I pressed the button, often with the browser's own error page. In the other 117 I saw nothing wrong from the outside. Some of them show a sign-up form that can only fail after somebody fills it in. Others may no longer use that address at all.</p>
+
+<h2>If your database is gone</h2>
+<ol><li><strong>Look in the Supabase dashboard first.</strong> If the project says "Paused", press "Resume project". It is free, and your data comes back with it. Supabase says this works for up to one year after the pause.</li>
+<li><strong>Paused for longer?</strong> You can still <a href="https://supabase.com/docs/guides/troubleshooting/restore-project-after-90-days-pause">download the backup</a> and load it into a new project. Then put the new address and key into your website and build it again.</li>
+<li><strong>Deleted?</strong> The backups are gone too. If your code has a <code>supabase/migrations</code> folder, the tables can be built again, without the old data.</li>
+<li><strong>Then sign up once with a new email address.</strong> A working home page proves nothing.</li></ol>
+<p>Want somebody to do it? <a href="../app-repair/">I repair small AI-built apps at a fixed price</a>.</p>
+
+<h2>How I counted, and what this can't tell you</h2>
+<ul><li>The list came from public places: Hacker News posts since February 2025, a public project directory, and GitHub repositories made with Lovable. The Hacker News part was found with search words such as "supabase", "lovable" and "side project". It is not a random sample of all apps.</li>
+<li>I left out big platforms, addresses ending in .de, .gov or .edu, and names that sound like gambling, crypto, politics or children's sites.</li>
+<li>I also left out 454 sites I had looked at earlier. In that group, 27 of 164 apps with a Supabase address had lost it. That is 16%, so lower than here. Both groups together: 195 of 777, or 25%.</li>
+<li>I read each home page and the script files it loads, and looked for an address that ends in supabase.co. Apps that keep it on their server, or use their own domain for it, are not counted.</li>
+<li>"Gone" means that Google's and Cloudflare's name servers both say the address does not exist, checked again on 25 December 2026. I can't see if the project was paused or deleted.</li>
+<li>Some of these addresses may be leftovers that the app no longer uses. Other apps have a working address and a broken database behind it. I did not test that, because it would mean knocking on other people's databases.</li>
+<li>With 613 apps, the 27% can be off by about 4 points either way. The groups in the chart and the table are small, so read the direction and not the exact numbers.</li>
+<li>I don't publish the list of websites. The counts are in <a href="data.csv">data.csv</a>, and you may use them with a link to this page.</li></ul>
+</main><script>
+const D=[['0 to 3',63,2],['3 to 6',60,5],['6 to 9',42,6],['9 to 12',153,33],['12 to 18',88,19],['18 to 24',36,18]],$=i=>document.getElementById(i),pc=(a,b)=>Math.round(100*b/a);
+D.forEach(([m,n,g])=>{const p=pc(n,g),b=document.createElement('button');b.type='button';b.className='c';const say=`${m} months: ${g} of ${n} apps, ${p}%`;b.setAttribute('aria-label',say);b.innerHTML=`<b>${p}%</b><i style="height:${p/60*200}px"></i>`;b.onmouseenter=b.onfocus=b.onclick=()=>$('tip').textContent=say;$('cols').append(b);
+const x=document.createElement('span');x.innerHTML=m.replace(' to ','&ndash;');$('x').append(x);const r=$('t').tBodies[0].insertRow();[m,n,g,p+'%'].forEach(v=>r.insertCell().textContent=v)});$('tip').textContent='Point at a bar to see how many apps are behind it.';
+const show=(c,h,t)=>{const o=$('out');o.className=c;o.replaceChildren(Object.assign(document.createElement('strong'),{textContent:h}),t)};
+const ask=(u)=>fetch(u,{headers:{accept:'application/dns-json'}}).then(r=>r.json()).then(j=>j.Status);
+$('f').onsubmit=async e=>{e.preventDefault();const v=$('u').value.trim().toLowerCase(),m=v.match(/(?:^|\/\/|\.)([a-z]{20})(?:\.supabase\.co|$)/);
+if(/^(eyj|sb_)/i.test(v))return $('u').value='',show('','That looks like a key.','Paste only the address that ends in supabase.co. I have cleared the field.');
+if(!m)return show('','I can\'t read that address.','It should look like https://abcdefghijklmnopqrst.supabase.co, with 20 letters. If you use your own domain for Supabase, use the address from the dashboard.');
+show('','Checking...','');const n=m[1]+'.supabase.co';const r=await Promise.allSettled([ask('https://dns.google/resolve?type=A&name='+n),ask('https://cloudflare-dns.com/dns-query?type=A&name='+n)]);const s=r.filter(x=>x.status==='fulfilled').map(x=>x.value);
+if(s.includes(0))show('ok','The address exists.','That is the first step only. Now sign up in your app once with a new email address, to see that the database answers.');
+else if(s.length&&s.every(x=>x===3))show('bad','This address does not exist.','Your app can\'t reach this database. Check for a typing mistake first. Then open the Supabase dashboard and look if the project is paused. The steps are further down on this page.');
+else show('','I could not check it.','The name servers did not answer. Please try again in a minute.')};
+</script></body></html>
