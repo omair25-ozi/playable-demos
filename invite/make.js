@@ -8,11 +8,12 @@ const hash=new URLSearchParams(location.hash.slice(1));let d=D.find(x=>x.id===(h
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),cut=(s,m)=>[...s.replace(/\s+/g,' ').trim()].slice(0,m||60).join('');
 const dayText=(s,y)=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s);if(!m)return '';const x=new Date(Date.UTC(+m[1],m[2]-1,+m[3])),f=o=>new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',...o}).format(x);return f({weekday:'long'})+', '+x.getUTCDate()+' '+f({month:'long'})+(y?' '+m[1]:'')};
 /* the words stay in this browser: nothing is lost when the design changes or the page is opened again */
-const SH={a:'a',b:'b',date:'day',day:'day',place:'place',time:'time',rsvp:'last',reply:'last'},KEY=x=>(PRE[x.id]?x.occ+':':'')+x.id;let mem={},shared={},own=false;
+/* names travel between all occasions; day, time, place and last line only between the designs of one page */
+const PG='@'+((location.pathname.match(/invite\/([^/.]+)\//)||[])[1]||''),ISO='iso'+PG,SH={a:'a',b:'b',date:'day'+PG,day:'day'+PG,place:'place'+PG,time:'time'+PG,rsvp:'last'+PG,reply:'last'+PG},KEY=x=>(PRE[x.id]?x.occ+':':'')+x.id;let mem={},shared={},own=false;
 const load0=s=>{s=JSON.parse(s||'null');if(s){mem=s.mem||{};shared=s.shared||{};own=!!s.own}};try{load0(localStorage.getItem('invite-text'))}catch{}try{if(hash.get('w')){load0(hash.get('w'));history.replaceState(null,'','#d='+d.id+'&c='+col)}}catch{}
 const pack=()=>JSON.stringify({mem,shared,own}),used=()=>Object.keys(shared).length||Object.values(mem).some(v=>Object.keys(v).length);
 function keep(){mem[KEY(d)]=vals;try{localStorage.setItem('invite-text',pack())}catch{}$('reset').hidden=!used()}
-function take(){vals={...(mem[KEY(d)]||{})};for(const f of [...d.must,...d.more]){const s=SH[f.k];if(s&&shared[s]!==undefined&&!(s==='time'&&d.sun))vals[f.k]=shared[s]}const f=d.must.find(f=>f.t==='day');if(f&&shared.iso&&(!vals[f.k]||[0,1].some(y=>dayText(shared.iso,y)===vals[f.k])))vals[f.k]=dayText(shared.iso,d.id!=='iftar')}
+function take(){vals={...(mem[KEY(d)]||{})};for(const f of [...d.must,...d.more]){const s=SH[f.k];if(s&&shared[s]!==undefined&&!(f.k==='time'&&d.sun))vals[f.k]=shared[s]}const f=d.must.find(f=>f.t==='day');if(f&&shared[ISO]&&(!vals[f.k]||[0,1].some(y=>dayText(shared[ISO],y)===vals[f.k])))vals[f.k]=dayText(shared[ISO],d.id!=='iftar')}
 /* a day typed by hand: find the date in it and compare the weekday */
 const MONTHS='january february march april may june july august september october november december'.split(' ');
 function parseDay(s){let m=/(\d{1,2})(?:st|nd|rd|th)?[\s.,-]+(?:of\s+)?([a-z]{3,9})\.?(?:,?\s*(\d{4}))?/i.exec(s||''),dd,mo,y;const mon=w=>MONTHS.findIndex(n=>n.startsWith(w.toLowerCase())||w.toLowerCase()==='sept'&&n==='september');
@@ -27,7 +28,7 @@ function row(f,more){const id='f-'+f.k,v=vals[f.k]!==undefined?vals[f.k]:f.d||''
  return `<div${f.t==='day'?' class="wide"':''}><label for="${id}">${f.l}</label>${f.t==='day'?`<div class="day"><input type="date" id="pickday" aria-label="Choose the day" min="2026-12-01" max="2029-12-31">${inp}</div>`:inp}</div>`}
 function form(){take();$('must').innerHTML=d.must.map(f=>row(f)).join('');$('more').innerHTML=d.more.map(f=>row(f,1)).join('');
  $('cols').innerHTML=d.colours.length?d.colours.map((c,i)=>`<label><input type="radio" name="c" value="${i}"${i===col?' checked':''}><span>${c[0]}</span></label>`).join(''):'';$('colbox').hidden=!d.colours.length;
- $('music').value=d.music;document.querySelector(`#pick input[value=${d.id}]`).checked=true;$('hint').textContent='';$('foreign').hidden=!d.more.some(f=>f.n&&(vals[f.k]===undefined||vals[f.k]===f.d));if($('pickday'))$('pickday').value=shared.iso||'';checkDay();$('reset').hidden=!used();smart();
+ $('music').value=d.music;document.querySelector(`#pick input[value=${d.id}]`).checked=true;$('hint').textContent='';$('foreign').hidden=!d.more.some(f=>f.n&&(vals[f.k]===undefined||vals[f.k]===f.d));if($('pickday'))$('pickday').value=shared[ISO]||'';checkDay();$('reset').hidden=!used();smart();
  $('towns').innerHTML=d.sun?window.CITIES.map(c=>`<option value="${c[0]}">${c[1]}`).join(''):'';sun();const p=$('pick'),l=p.querySelector('input:checked').parentElement;p.scrollLeft=Math.max(0,l.offsetLeft-p.offsetLeft-20)}
 function checkDay(){const f=d.must.find(f=>f.t==='day'),n=f&&$('n-'+f.k);if(!n)return;const p=parseDay(vals[f.k]);n.textContent=p&&p.wrong?'Please check: this date is '+p.wrong+'.':''}
 const grown=()=>{const n=/\d+/.exec(vals.what||'');return n?+n[0]>=16:(d.colours[col]||[])[0]==='Gold'};const ownLine=f=>d.id==='birthday'&&!PRE.birthday&&grown()?'Good food, music and old friends':f.d||'';
@@ -87,8 +88,8 @@ function sun(){if(!d.sun)return;const c=town(),day=$('pickday').value,n=(vals.ci
  else if(n&&!c){H.textContent='We do not know this city yet. Choose one from the list, or type the iftar time of your mosque yourself.';H.className='bad'}
  else if(n&&vals.day&&!day){H.textContent='We cannot read this day. Please choose it with the calendar, or type the iftar time yourself.';H.className='bad'}
  else H.textContent='Choose the day and your city: the sunset time is filled in for you.'}
-$('f').oninput=e=>{const id=e.target.id,k=id.slice(2);if(id==='pickday'){const f=d.must.find(f=>f.t==='day'),s=dayText(e.target.value,d.id!=='iftar');if(s){vals[f.k]=s;$('f-'+f.k).value=s;shared.day=s;shared.iso=e.target.value}checkDay();sun();keep();later();return}if(!id.startsWith('f-'))return;vals[k]=e.target.value;const f=[...d.must,...d.more].find(f=>f.k===k);
- if(f.t==='day'){const p=parseDay(vals[k]);shared.iso=p?p.iso:'';$('pickday').value=shared.iso;checkDay()}else{const n=$('n-'+k);if(n)n.textContent=f.m&&e.target.value.length>=f.m?'This line is full: '+f.m+' letters.':''}
+$('f').oninput=e=>{const id=e.target.id,k=id.slice(2);if(id==='pickday'){const f=d.must.find(f=>f.t==='day'),s=dayText(e.target.value,d.id!=='iftar');if(s){vals[f.k]=s;$('f-'+f.k).value=s;shared[SH.day]=s;shared[ISO]=e.target.value}checkDay();sun();keep();later();return}if(!id.startsWith('f-'))return;vals[k]=e.target.value;const f=[...d.must,...d.more].find(f=>f.k===k);
+ if(f.t==='day'){const p=parseDay(vals[k]);shared[ISO]=p?p.iso:'';$('pickday').value=shared[ISO];checkDay()}else{const n=$('n-'+k);if(n)n.textContent=f.m&&e.target.value.length>=f.m?'This line is full: '+f.m+' letters.':''}
  const mean=e.target.parentElement.querySelector('.mean');if(mean)mean.textContent=vals[k]===f.d?'Means: '+f.n:'';
  if(d.sun&&k==='time')own=!!vals.time.trim();if(SH[k]&&!(k==='time'&&d.sun))shared[SH[k]]=vals[k];if(k==='what')smart();sun();keep();later()};
 $('reset').onclick=()=>{if(busy)return;mem={};shared={};own=false;vals={};try{localStorage.removeItem('invite-text')}catch{}form();old();load('still');$('must').querySelector('input').focus()};
