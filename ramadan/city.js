@@ -6,5 +6,5 @@ function show(){var now=new Date(Date.now()+o*36e5),d=now.toISOString().slice(0,
  if(left>0){b.hidden=false;b.textContent=left==1?'Ramadan is expected tomorrow.':'Ramadan is expected in '+left+' days.';return}
  var r=rows.filter(function(r){return r.dataset.d==d})[0];if(!r){b.hidden=true;return}
  var c=r.children,iftar=mins(c[6].textContent,true),wait=iftar-n;b.hidden=false;
- b.textContent='Today is Ramadan '+c[0].textContent+' (please check with your mosque). Suhoor until '+c[2].textContent+' am, iftar at '+c[6].textContent+' pm'+(wait>0?', in '+(wait>59?Math.floor(wait/60)+' h ':'')+wait%60+' min.':'.')}
+ b.textContent='Today is Ramadan '+c[0].textContent.replace('*','')+' (please check with your mosque). Suhoor until '+c[2].textContent+' am, iftar at '+c[6].textContent+' pm'+(wait>0?', in '+(wait>59?Math.floor(wait/60)+' h ':'')+wait%60+' min.':'.')}
 show();setInterval(show,30000)})();
