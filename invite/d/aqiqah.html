@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Preview</title><style>html,body{margin:0;height:100%;background:#0f3d37;overflow:hidden}canvas{display:block;width:100%;height:100%;object-fit:cover}</style></head><body><canvas id="c"></canvas><script>window.DETAILS=(()=>{try{return parent.FRAME_DETAILS||{}}catch{return {}}})()</script><script src="../kit.js"></script><script>
+
+const D=Object.assign({baby:'Yusuf',top:'With grateful hearts we celebrate',title:'the Aqiqah of our little boy',date:'Saturday, 17 April 2027',time:'Lunch from 1:00',place:'12 Orchard Lane, Manchester',from:'Sana & Imran',rsvp:'Your duas are the best gift',ur:'دعوتِ عقیقہ',ar:'الْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِينَ',c1:'#bfe0e2',c2:'#fdeee0'},window.DETAILS||{});
+let sky,cl1,cl2,big;const cloud=(x,X,Y,s,c,sh)=>{x.save();x.translate(X,Y);x.scale(s,s);const G=x.createLinearGradient(0,-120,0,90);G.addColorStop(0,c);G.addColorStop(1,sh);x.fillStyle=G;x.shadowColor='rgba(90,120,140,.22)';x.shadowBlur=26;x.shadowOffsetY=12;x.beginPath();for(const [a,b,r] of [[-170,30,62],[-95,-18,86],[5,-52,112],[112,-12,88],[186,32,60]]){x.moveTo(a+r,b);x.arc(a,b,r,0,7)}x.roundRect(-230,18,474,74,37);x.fill();x.restore()};
+function build(){sky=mk(W,H,x=>{const G=x.createLinearGradient(0,0,0,H);G.addColorStop(0,D.c1);G.addColorStop(.6,'#e9efe6');G.addColorStop(1,D.c2);x.fillStyle=G;x.fillRect(0,0,W,H);for(let i=0;i<9000;i++){x.fillStyle=rnd(i)>.5?'rgba(90,120,130,.035)':'rgba(255,255,255,.3)';x.fillRect(rnd(i+1)*W,rnd(i+2)*H,2,2)}});
+ cl1=mk(560,320,x=>cloud(x,280,190,1,'#ffffff','#e4eef0'));cl2=mk(560,320,x=>cloud(x,280,190,1,'#fffaf3','#f6ddcb'))}
+function toy(X,len,t,ph,kind,s=1){const a=Math.sin(t*1.1+ph)*.05;g.save();g.translate(X,-20);g.rotate(a);g.strokeStyle='rgba(170,125,60,.75)';g.lineWidth=2.4;g.beginPath();g.moveTo(0,0);g.lineTo(0,len);g.stroke();g.translate(0,len);g.scale(s,s);g.rotate(Math.sin(t*1.4+ph)*.07);g.shadowColor='rgba(90,80,60,.25)';g.shadowBlur=14;g.shadowOffsetY=8;const G=g.createLinearGradient(-40,-40,50,60);G.addColorStop(0,'#f8e2ae');G.addColorStop(.5,'#dfb668');G.addColorStop(1,'#c2924a');g.fillStyle=G;
+ if(kind==0){g.beginPath();for(let i=0;i<10;i++){const r=i%2?27:58,b=-Math.PI/2+i*Math.PI/5;g[i?'lineTo':'moveTo'](Math.cos(b)*r,52+Math.sin(b)*r)}g.closePath();g.lineJoin='round';g.lineWidth=12;g.strokeStyle=G;g.stroke();g.fill()}
+ if(kind==1)g.drawImage(cl2,-105,-30,210,120);
+ if(kind==2){g.fillStyle='#fff';g.beginPath();star(g,0,46,46);g.fill();g.shadowColor='transparent';g.strokeStyle='#dfb668';g.lineWidth=4;g.stroke();g.beginPath();star(g,0,46,24);g.stroke()}g.restore()}
+function draw(t){g.drawImage(sky,0,0);const up=ez(pr(t,.2,3));
+ // big moon that cradles the name
+ g.save();g.translate(540,mix(1050,846,up));g.rotate(-.7+Math.sin(t*.8)*.012);const R=468,d=.17*R,q=.895*R,X0=(R*R-q*q+d*d)/(2*d),h=Math.sqrt(R*R-X0*X0),A1=Math.atan2(h,X0),A2=Math.atan2(h,X0-d);g.shadowColor='rgba(255,226,150,.95)';g.shadowBlur=70;const G=g.createLinearGradient(-R,-R,R,R);G.addColorStop(0,'#fdf0c9');G.addColorStop(.5,'#f3d48c');G.addColorStop(1,'#deb260');g.fillStyle=G;g.beginPath();g.arc(0,0,R,A1,-A1,false);g.arc(d,0,q,-A2,A2,true);g.fill();g.shadowBlur=0;g.restore();
+ toy(120,300,t,0,0,1);toy(258,120,t,1.5,1,1);toy(420,215,t,2.6,2,.8);toy(960,330,t,.9,0,1);toy(830,130,t,2.2,1,1);toy(676,228,t,3.6,2,.8);toy(545,70,t,4.4,0,.7);
+ // clouds: closed at first, then they open like a curtain
+ const o=ez(pr(t,1.1,3.6));const row=[[-60,420,1.5,-1],[1140,470,1.5,1],[250,560,1.7,-1],[830,600,1.7,1],[540,760,2,-1],[110,860,1.8,-1],[980,900,1.8,1],[620,1010,2.1,1],[330,1090,1.9,-1],[860,1180,1.8,1],[80,1260,1.8,-1],[560,1330,2,1]];
+ row.forEach((c,i)=>{const X=c[0]+c[3]*o*(900+i*30)+Math.sin(t*.6+i)*12;g.drawImage(i%3?cl1:cl2,X-280*c[2],c[1]-160*c[2],560*c[2],320*c[2])});
+ for(let i=0;i<9;i++){const s=1.25+rnd(i)*.7;g.drawImage(i%2?cl1:cl2,i*140-230+Math.sin(t*.5+i*1.7)*18,1700-rnd(i+4)*60+(1-up)*40,560*s,320*s)}
+ const q2=3.3,c={name:'#8f5d1c',it:'#40565c',big:'#40565c',body:'#40565c',small:'#7d6a52',ur:'#8f5d1c',ar:'#8f5d1c'};
+ say(t,590,[[D.ar,640,'ar',q2+.2,43],[D.top,728,'it',q2+.7,41],[D.title,780,'it',q2+1,41]],560,c);
+ text(D.baby,596,958,'186px GreatVibes,TiroMarathi,Nastaliq',c.name,t,q2+1.6,q2+2.8,{max:540});text(D.ur,600,1062,'38px Nastaliq,TiroMarathi',c.ur,t,q2+2.6,q2+3.5,{rtl:1,max:500});
+ say(t,540,[[D.date,1390,'big',q2+3.3,50],[D.time,1450,'body',q2+3.6,43],[D.place,1506,'body',q2+3.9,43],[D.from,1610,'name',q2+4.5,78],[D.rsvp,1672,'small',q2+5.1,37]],800,c);}
+begin(build,draw,.1);
+</script></body></html>
