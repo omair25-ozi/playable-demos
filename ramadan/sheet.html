@@ -54,7 +54,7 @@ function bg(low){const c=document.createElement('canvas'),k=(RAW.small?1.4:2.952
  const warn=[];let C=[];
  if(!D.mon)C.push({h:'Ramadan',i:0,w:9.8,kind:'n',v:r=>r.n==30?'30*':r.n});C.push({h:'Date',i:1,w:12.4,kind:'d',v:r=>`${r.date.getUTCDate()} ${MO[r.date.getUTCMonth()]}`},{h:'Day',i:2,w:9,kind:'w',v:r=>WD[r.date.getUTCDay()]});
  if(D.own){D.own.h.forEach((h,i)=>{const key=/suhoor|sehri|sahri|sehar|suhur|imsak|iftar|maghrib/i.test(h);C.push({h,w:11.5,kind:key?'k':/jam|iqam/i.test(h)?'j':'t',v:(r,a)=>(D.own.r[a]||[])[i]||''})})}
- else{const nm=D.mon?['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha']:['Suhoor ends','Sunrise','Dhuhr','Asr','Iftar','Isha'];
+ else{const nm=D.mon?['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha']:[['Asia/Kolkata','Asia/Karachi','Asia/Dhaka','Asia/Kathmandu','Asia/Colombo'].includes(D.tz)?'Sehri ends':'Suhoor ends','Sunrise','Dhuhr','Asr','Iftar','Isha'];
   KEYS.forEach((k,i)=>{C.push({h:nm[i],i:i+3,w:12,kind:i==0||i==4?'k':'t',v:(r,a)=>D.times?D.times[a][i]:f(r.t[k])});if(rule[k]&&rule[k].length)C.push({h:"Jama'at",w:10.6,kind:'j',v:r=>{const q=PT.jamaat(rule[k],r.t[k],r.date.getUTCMonth()+1,r.date.getUTCDate(),D.h24);if(q.t<r.t[k]-.001&&!warn.some(w=>w[0]==k))warn.push([k,`${{fajr:'Fajr',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha'}[k]} jama'at ${q.s} is before the prayer begins (${f(r.t[k])}) on ${r.date.getUTCDate()} ${ML[r.date.getUTCMonth()]}`]);return q.s}})})}
  // ---- notes under the table
  const last=rows[rows.length-1].date,next=new Date(+last+864e5),dm=(a,b)=>a.getUTCMonth()==b.getUTCMonth()?`${a.getUTCDate()} or ${b.getUTCDate()} ${ML[b.getUTCMonth()]}`:`${a.getUTCDate()} ${ML[a.getUTCMonth()]} or ${b.getUTCDate()} ${ML[b.getUTCMonth()]}`;
