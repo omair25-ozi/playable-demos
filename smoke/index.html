@@ -3993,7 +3993,7 @@ class Renderer {
     const { drill: d } = s;
     const playing = s.phase === 'drill' || s.phase === 'outro';
     const nine = d.finale && playing;
-    this._type(nine ? this._lastCloud(d) : `WAVE ${d.wave}`, 48, 45, 60, nine ? SKY : WHITE, 1, 'left');
+    this._type(nine ? this._lastCloud(d) : `WAVE ${d.wave}`, 48, 45, nine ? 46 : 60, nine ? SKY : WHITE, 1, 'left');
     this.shownPoints += (s.points - this.shownPoints) * Math.min(1, dt * 14);
     if (Math.abs(s.points - this.shownPoints) < 1) this.shownPoints = s.points;
     this._type(Math.round(this.shownPoints).toLocaleString('en-US'), W - 48, 45, 68, AMBER, 1, 'right');
