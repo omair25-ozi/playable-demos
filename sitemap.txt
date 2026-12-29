@@ -403,3 +403,4 @@ https://omair25-ozi.github.io/playable-demos/dead-databases/
 https://omair25-ozi.github.io/playable-demos/sprite-maker/
 https://omair25-ozi.github.io/playable-demos/motion/
 https://omair25-ozi.github.io/playable-demos/motion/templates/
+https://omair25-ozi.github.io/playable-demos/wayfolk/
