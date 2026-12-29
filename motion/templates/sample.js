@@ -1,0 +1,2 @@
+/* public demo only: a mark on the picture, so this copy is for looking, not for posting */
+for(const T of Object.values(TEMPLATES)){const d=T.draw;T.draw=function(c,t,D,p){c.save();d.call(this,c,t,D,p);c.restore();c.save();c.translate(W/2,H*.56);c.rotate(-.5);c.globalAlpha=.2;c.textAlign='center';c.font='700 250px Fredoka';c.fillStyle='#fff';c.strokeStyle='#000';c.lineWidth=3;c.fillText('SAMPLE',0,0);c.strokeText('SAMPLE',0,0);c.restore()}}
