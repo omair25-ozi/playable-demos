@@ -1,2 +1,2 @@
-/* The public demo writes a small word on the exported sheet. */
-window.mark=(c,s)=>{const x=c.getContext('2d');x.save();x.globalAlpha=.8;x.fillStyle='#ff2d6f';x.font=`700 ${Math.max(9,Math.round(c.height/9))}px Arial,sans-serif`;x.textBaseline='bottom';x.fillText('DEMO',2,c.height-1);x.restore()};
+/* The public demo writes a small word on the exported sheet: once, or on a tall sheet three times. */
+window.mark=(c,s)=>{const x=c.getContext('2d'),n=c.height>c.width*2?3:1,h=c.height/n;x.save();x.globalAlpha=.8;x.fillStyle='#ff2d6f';x.font=`700 ${Math.max(9,Math.round(Math.min(h/3,c.width/7)))}px Arial,sans-serif`;x.textBaseline='bottom';for(let i=1;i<=n;i++)x.fillText('DEMO',2,h*i-1);x.restore()};
