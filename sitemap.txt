@@ -400,3 +400,6 @@ https://omair25-ozi.github.io/playable-demos/
 https://omair25-ozi.github.io/playable-demos/card/
 https://omair25-ozi.github.io/playable-demos/app-repair/
 https://omair25-ozi.github.io/playable-demos/dead-databases/
+https://omair25-ozi.github.io/playable-demos/sprite-maker/
+https://omair25-ozi.github.io/playable-demos/motion/
+https://omair25-ozi.github.io/playable-demos/motion/templates/
