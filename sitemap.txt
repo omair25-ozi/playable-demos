@@ -407,3 +407,4 @@ https://omair25-ozi.github.io/playable-demos/wayfolk/
 https://omair25-ozi.github.io/playable-demos/films/
 https://omair25-ozi.github.io/playable-demos/motion/optics/
 https://omair25-ozi.github.io/playable-demos/motion/science/
+https://omair25-ozi.github.io/playable-demos/motion/rig/
