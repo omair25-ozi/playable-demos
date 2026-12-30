@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Science and math animations, computed from the formulas</title>
+<meta name="description" content="Short physics and math animations drawn by code: light through two openings, light meets water, and an elephant made of turning circles. Try the number of circles yourself.">
+<meta property="og:title" content="Science and math animations, computed from the formulas"><meta property="og:image" content="https://omair25-ozi.github.io/playable-demos/motion/science/circles.jpg">
+<style>
+:root{--paper:#F4F3EF;--ink:#1D2930;--mute:#54626A;--light:#1C5DB8;--line:#C3CDD0}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Bahnschrift,"Segoe UI",system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:44px 20px 70px}h1{font-size:clamp(30px,5vw,52px);line-height:1.1;margin:0 0 12px;font-weight:600;max-width:17em;text-wrap:balance}h2{font-size:clamp(22px,3vw,28px);line-height:1.2;margin:0 0 8px;font-weight:600}
+p{margin:0 0 12px;max-width:62ch}a{color:var(--light)}section{margin:0 0 56px}video,canvas{display:block;width:100%;height:auto;border:1px solid var(--line);margin:0 0 16px;background:var(--paper)}
+.bar{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin:0 0 16px}label{display:flex;flex:1 1 320px;align-items:center;gap:12px}input[type=range]{flex:1;min-width:140px;height:44px;accent-color:var(--light)}output{min-width:2.6em;font-size:28px;font-weight:600;font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;background:#fff;border:1px solid #8FA0A8;border-radius:6px;padding:8px 14px;min-height:44px;cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #D4511B;outline-offset:2px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:0 0 12px}th,td{text-align:left;padding:7px clamp(10px,2.4vw,26px) 7px 0;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:600}ul{margin:0 0 12px;padding-left:20px;max-width:64ch}li{margin:4px 0}
+</style></head><body><main>
+<h1>Science and math animations, computed from the formulas</h1>
+<p>The motion here is not placed by eye. Every wave, angle and curve is worked out by program code, so a teacher or a scientist can check the picture against the rule behind it.</p>
+
+<section><h2>How many circles make an elephant?</h2><p>Circles turn on the edge of other circles, each with its own size and steady speed. The orange point at the end draws the line. Give it more circles and watch.</p>
+<canvas id="c" width="1440" height="810" role="img" aria-label="A chain of turning circles draws a closed blue line. With few circles it is a blob, with about sixty it is an elephant."></canvas>
+<div class="bar"><label><span>Circles</span><input id="n" type="range" min="1" max="150" value="12"><output id="v">12</output></label><button id="p">Pause</button></div>
+<div class="wrap"><table><tr><th>Circles</th><td>1</td><td>4</td><td>12</td><td>60</td><td>120</td></tr><tr><th>Off by</th><td>12.4%</td><td>8.3%</td><td>2.9%</td><td>0.16%</td><td>0.03%</td></tr></table></div>
+<p>“Off by” is the mean distance from the outline, in percent of its width.</p><p>The film version, 15 seconds: <a href="circles-elephant-16x9.mp4">wide</a> and <a href="circles-elephant-9x16.mp4">tall for phones</a>. The idea is Fourier's.</p></section>
+
+<section><h2>Two openings: light plus light can make darkness</h2>
+<video controls preload="none" playsinline poster="openings.jpg" src="two-openings-16x9.mp4"></video>
+<p>14 seconds. The wave field is the sum of two waves with their real distances, worked out for every second pixel in both directions and in every frame. Then the film slows down and compares the two ways to one dark and one bright place.</p>
+<p>A separate program looked only at a finished 4K picture and measured the stripes. The dark ones are where the rule puts them: 91.0 units from the middle (rule: 91.1) and 288 (rule: 288).</p>
+<p><a href="two-openings-9x16.mp4">The tall version</a> is composed again, not cropped.</p></section>
+
+<section><h2>Light meets water</h2>
+<video controls preload="none" playsinline poster="water.jpg" src="../optics/light-meets-water-16x9.mp4"></video>
+<p>14 seconds. Bending, reflection and the shorter wave in the water. On <a href="../optics/">its own page</a> you can change the angle or take glass or diamond, and the film redraws itself.</p></section>
+
+<section><h2>What this way of working gives you</h2><ul><li>A changed number, colour or label is one line of text, and the film is made again.</li><li>The same scene in 16:9 and 9:16, with labels or clean, up to 4K, and as separate layers with a transparent background.</li><li>The drawing code can come with the film: <a href="slits.js">two openings</a>, <a href="circles.js">circles</a>, <a href="../optics/wave.js">water</a>.</li><li>What is simplified is written down. Here: waves far longer than real light, both openings treated as points, brightness scaled so that two waves in step are full blue.</li></ul>
+<p>The code was written with an AI coding assistant (Claude). No image or video model, no template and no stock material was used.</p></section>
+</main><script src="circles.js"></script><script>
+const $=i=>document.getElementById(i),c=$('c'),x=c.getContext('2d'),W=1440,H=810,k=8.3,S=([a,b])=>[W/2+(a-57)*k,H/2+(b-47.5)*k];let n=12,s=0,last=0,play=!matchMedia('(prefers-reduced-motion: reduce)').matches;if(!play)s=1;
+const path=(to)=>{x.beginPath();for(let j=0;j<=720*to;j++)x[j?'lineTo':'moveTo'](...S(tip(n,j/720)));x.stroke()};
+function paint(){x.fillStyle=CC.paper;x.fillRect(0,0,W,H);x.lineCap=x.lineJoin='round';x.strokeStyle='#D3DBDD';x.lineWidth=3;path(1);x.strokeStyle=CC.light;x.lineWidth=7;path(Math.min(1,s));
+ let p=[TURNS.x,TURNS.y];const w=2*Math.PI*Math.min(1,s);for(let i=0;i<n;i++){const q=TURNS.list[i],[X,Y]=S(p);p=[p[0]+q.r*Math.cos(q.k*w+q.p),p[1]+q.r*Math.sin(q.k*w+q.p)];x.strokeStyle=CC.line;x.lineWidth=i<3?2.4:1.4;x.beginPath();x.arc(X,Y,q.r*k,0,7);x.stroke();x.strokeStyle=CC.ink;x.lineWidth=i<3?3.4:1.8;x.beginPath();x.moveTo(X,Y);x.lineTo(...S(p));x.stroke()}
+ x.fillStyle=CC.mark;x.beginPath();x.arc(...S(p),9,0,7);x.fill()}
+const loop=q=>{if(play){s+=Math.min(.1,(q-last)/1000)/7;if(s>1.15)s=0;paint()}last=q;requestAnimationFrame(loop)};
+$('n').oninput=e=>{n=+e.target.value;$('v').textContent=n;paint()};$('p').onclick=()=>{play=!play;$('p').textContent=play?'Pause':'Play'};$('p').textContent=play?'Pause':'Play';paint();requestAnimationFrame(loop);
+</script></body></html>
