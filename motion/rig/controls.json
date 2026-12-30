@@ -1,0 +1,253 @@
+{
+ "character": "Pip",
+ "controls": {
+  "jaw": {
+   "min": 0,
+   "max": 1,
+   "rest": 0,
+   "does": "opens the mouth"
+  },
+  "smileL": {
+   "min": 0,
+   "max": 1,
+   "rest": 0,
+   "does": "left corner up"
+  },
+  "smileR": {
+   "min": 0,
+   "max": 1,
+   "rest": 0,
+   "does": "right corner up"
+  },
+  "frownL": {
+   "min": 0,
+   "max": 1,
+   "rest": 0,
+   "does": "left corner down"
+  },
+  "frownR": {
+   "min": 0,
+   "max": 1,
+   "rest": 0,
+   "does": "right corner down"
+  },
+  "mouthNarrow": {
+   "min": -1,
+   "max": 1,
+   "rest": 0,
+   "does": "minus = wide, plus = small round"
+  },
+  "lipUpL": {
+   "min": 0,
+   "max": 1,
+   "rest": 0,
+   "does": "left upper lip up"
+  },
+  "lipUpR": {
+   "min": 0,
+   "max": 1,
+   "rest": 0,
+   "does": "right upper lip up"
+  },
+  "tongueOut": {
+   "min": 0,
+   "max": 1,
+   "rest": 0,
+   "does": "tongue out"
+  },
+  "cheeksUp": {
+   "min": 0,
+   "max": 1,
+   "rest": 0,
+   "does": "cheeks push up"
+  },
+  "puff": {
+   "min": 0,
+   "max": 1,
+   "rest": 0,
+   "does": "cheeks full of air"
+  },
+  "blinkL": {
+   "min": 0,
+   "max": 1,
+   "rest": 0,
+   "does": "left eye closes"
+  },
+  "blinkR": {
+   "min": 0,
+   "max": 1,
+   "rest": 0,
+   "does": "right eye closes"
+  },
+  "wide": {
+   "min": 0,
+   "max": 1,
+   "rest": 0,
+   "does": "eyes wide open"
+  },
+  "lowerL": {
+   "min": 0,
+   "max": 1,
+   "rest": 0,
+   "does": "left lower lid up"
+  },
+  "lowerR": {
+   "min": 0,
+   "max": 1,
+   "rest": 0,
+   "does": "right lower lid up"
+  },
+  "browUpL": {
+   "min": -1,
+   "max": 1,
+   "rest": 0,
+   "does": "left brow down / up"
+  },
+  "browUpR": {
+   "min": -1,
+   "max": 1,
+   "rest": 0,
+   "does": "right brow down / up"
+  },
+  "browTiltL": {
+   "min": -1,
+   "max": 1,
+   "rest": 0,
+   "does": "left brow: minus = sad, plus = angry"
+  },
+  "browTiltR": {
+   "min": -1,
+   "max": 1,
+   "rest": 0,
+   "does": "right brow: minus = sad, plus = angry"
+  },
+  "lookX": {
+   "min": -1,
+   "max": 1,
+   "rest": 0,
+   "does": "eyes to its right / left"
+  },
+  "lookY": {
+   "min": -1,
+   "max": 1,
+   "rest": 0,
+   "does": "eyes down / up"
+  },
+  "pupil": {
+   "min": -1,
+   "max": 1,
+   "rest": 0,
+   "does": "pupils small / big"
+  }
+ },
+ "emotions": {
+  "happy": {
+   "smileL": 1,
+   "smileR": 1,
+   "jaw": 0.42,
+   "cheeksUp": 1,
+   "lowerL": 0.45,
+   "lowerR": 0.45,
+   "browUpL": 0.45,
+   "browUpR": 0.45,
+   "browTiltL": -0.1,
+   "browTiltR": -0.1,
+   "mouthNarrow": -0.35,
+   "pupil": 0.25
+  },
+  "sad": {
+   "frownL": 1,
+   "frownR": 1,
+   "mouthNarrow": 0.12,
+   "blinkL": 0.3,
+   "blinkR": 0.3,
+   "browUpL": 0.3,
+   "browUpR": 0.3,
+   "browTiltL": -1,
+   "browTiltR": -1,
+   "lookY": -0.55,
+   "pupil": 0.45
+  },
+  "angry": {
+   "frownL": 1,
+   "frownR": 1,
+   "jaw": 0,
+   "lipUpL": 0.12,
+   "lipUpR": 0.12,
+   "blinkL": 0.3,
+   "blinkR": 0.3,
+   "lowerL": 0.3,
+   "lowerR": 0.3,
+   "browUpL": -0.8,
+   "browUpR": -0.8,
+   "browTiltL": 1,
+   "browTiltR": 1,
+   "mouthNarrow": -0.15,
+   "pupil": -0.35,
+   "puff": 0.35
+  },
+  "scared": {
+   "frownL": 0.55,
+   "frownR": 0.55,
+   "jaw": 0.34,
+   "mouthNarrow": -0.55,
+   "wide": 1,
+   "browUpL": 0.85,
+   "browUpR": 0.85,
+   "browTiltL": -0.85,
+   "browTiltR": -0.85,
+   "pupil": -0.75
+  },
+  "surprised": {
+   "jaw": 0.8,
+   "mouthNarrow": 0.85,
+   "wide": 1,
+   "browUpL": 1,
+   "browUpR": 1,
+   "browTiltL": -0.05,
+   "browTiltR": -0.05,
+   "pupil": -0.15
+  },
+  "disgusted": {
+   "frownL": 0.55,
+   "frownR": 0.9,
+   "jaw": 0.2,
+   "lipUpL": 1,
+   "lipUpR": 0.35,
+   "tongueOut": 0.75,
+   "blinkL": 0.52,
+   "blinkR": 0.28,
+   "lowerL": 0.6,
+   "lowerR": 0.6,
+   "browUpL": -0.7,
+   "browUpR": -0.1,
+   "browTiltL": 0.6,
+   "browTiltR": 0.15,
+   "lookX": 0.35,
+   "cheeksUp": 0.3
+  }
+ },
+ "actions": {
+  "walk": {
+   "seconds": 0.96,
+   "loop": true
+  },
+  "crawl": {
+   "seconds": 1.12,
+   "loop": true
+  },
+  "sit_down": {
+   "seconds": 1.9,
+   "loop": false
+  },
+  "stand_up": {
+   "seconds": 2.3,
+   "loop": false
+  },
+  "pick_up": {
+   "seconds": 2.6,
+   "loop": false
+  }
+ },
+ "how": "final value = rest + emotion value x strength (0 to 1), then kept between min and max"
+}
