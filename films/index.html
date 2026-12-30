@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI short films by Omair: two finished films and how they were made</title>
+<meta name="description" content="KHAT-KHAT and DHEEL: two short films made with Claude, Runway and ElevenLabs, with the plan, the prompts' method, the cost and the fixes behind the shots.">
+<meta property="og:title" content="AI short films by Omair"><meta property="og:description" content="Two finished films, and how each shot was planned, made and repaired."><meta property="og:image" content="https://omair25-ozi.github.io/playable-demos/films/town.jpg">
+<style>
+*{box-sizing:border-box}:root{color-scheme:dark;--wall:#15302c;--deep:#0e2320;--cloth:#eef1ea;--dim:#b5c7bf;--mustard:#e2ab3c;--line:#2c4d47}
+body{margin:0;background:var(--wall);color:var(--cloth);font:17px/1.62 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main{max-width:1120px;margin:auto;padding:44px 28px 80px}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,3.9vw,46px);line-height:1.14;max-width:15em}h2{font-size:clamp(26px,3.2vw,36px);line-height:1.2;margin-bottom:12px}
+p{margin:0 0 14px;max-width:37em}.lead{font-size:19px;color:var(--dim);margin:18px 0 0;max-width:34em}
+a{color:var(--mustard);text-underline-offset:3px}a:focus-visible{outline:2px solid var(--mustard);outline-offset:3px}
+section{margin-top:84px}img,video{display:block;max-width:100%;height:auto}
+.film{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:56px;align-items:center}
+.top{margin-top:0;grid-template-areas:"v h" "v i";grid-template-rows:auto 1fr;row-gap:34px;align-items:start}.top header{grid-area:h}.top video{grid-area:v}.top .info{grid-area:i}
+.film video{width:100%;aspect-ratio:9/16;background:var(--deep)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:7px 22px;margin:22px 0;max-width:34em}dt{color:var(--dim)}dd{margin:0}
+.links{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:6px}
+.faces{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:24px}
+.steps{margin-top:26px;border-top:1px solid var(--line)}.row{display:grid;grid-template-columns:1fr minmax(0,420px);gap:40px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.row p{margin:0}.row q{font-family:Georgia,serif;font-size:21px;line-height:1.45;quotes:none}.row small{display:block;color:var(--dim);font-size:15px;margin-top:8px}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:center}
+.note{color:var(--dim);font-size:15.5px}
+@media(max-width:780px){main{padding:40px 18px 56px}section{margin-top:60px}.film,.two{grid-template-columns:minmax(0,1fr);gap:26px}.top{grid-template-areas:"h" "v" "i";grid-template-rows:none}.film video{max-width:380px}.row{grid-template-columns:minmax(0,1fr);gap:14px}.faces{grid-template-columns:repeat(2,1fr)}}
+</style></head><body><main>
+<section class="film top"><header><h1>Short films made with AI, from the first line to the final mix</h1>
+<p class="lead">Directed by Omair in Maharashtra, India. Claude for the script, the edit and the code; Runway for pictures and clips; ElevenLabs for voice, music and sound. Languages: Urdu, Hindi, Marathi and English.</p></header>
+<video controls preload="none" playsinline poster="vertical.jpg" src="khat-khat-vertical.mp4"></video>
+<div class="info"><h2>KHAT-KHAT</h2>
+<p>An old weaver lost his hearing after forty years at the loom. One night the power goes, and the whole town falls silent. Everyone who can hear sleeps on. He is the one who wakes up.</p>
+<dl><dt>This cut</dt><dd>50 seconds, vertical, English captions</dd><dt>Full film</dt><dd>1 min 49, widescreen</dd><dt>Voice</dt><dd>Urdu, English subtitles</dd><dt>Time</dt><dd>one day, from test pictures to final mix</dd><dt>Cost</dt><dd>about 1,100 Runway credits, tests and retakes included</dd></dl>
+<p class="links"><a href="https://youtu.be/xUvgcG5BNTc">Watch the full film</a><a href="https://youtu.be/1DkVUAhX6CE">Watch how it was made</a></p></div></section>
+
+<section><h2>The same man in every shot</h2>
+<p>One approved picture of the grandfather goes into every later prompt as a reference, with the same words for his cap, beard and shirt. Pictures are cheap and clips are not, so a shot becomes a clip only after its picture is right.</p>
+<div class="faces"><img src="face-1.jpg" width="520" height="520" alt="The grandfather looking at a white cloth in the loom shed" loading="lazy"><img src="face-2.jpg" width="520" height="520" alt="The same man smiling at home in daylight" loading="lazy"><img src="face-3.jpg" width="520" height="520" alt="The same man lying awake at night" loading="lazy"><img src="face-4.jpg" width="520" height="520" alt="The same man smiling with closed eyes on a doorstep" loading="lazy"></div></section>
+
+<section><h2>From the plan to the picture</h2><p>Four lines from the shot list, and what they became.</p>
+<div class="steps">
+<div class="row"><p><q>Dada lies down and puts his palm on the wall.</q><small>Tested before anything else, because hands are hard for picture models.</small></p><img src="wall.jpg" width="960" height="540" alt="The old man asleep on a rope cot with his palm on the turquoise wall" loading="lazy"></div>
+<div class="row"><p><q>The bulb flickers. Dies. The loom slows and stops.</q><small>Then almost five seconds with no sound at all. The film is built around them.</small></p><img src="dark.jpg" width="960" height="540" alt="The same room after the bulb has gone out" loading="lazy"></div>
+<div class="row"><p><q>Dada’s eyes open.</q><small>In the first test clip his eyes opened too late and the face was too dark. So he got his own close shot.</small></p><img src="eyes.jpg" width="960" height="540" alt="Close view of the old man awake in the dark" loading="lazy"></div>
+<div class="row"><p><q>Zoya taps on his palm with two fingers.</q><small>The video model refused this shot. So the finished picture was used, and a small program moves only her fingers.</small></p><img src="tap.jpg" width="960" height="540" alt="A girl taps two fingers on her grandfather's open palm" loading="lazy"></div>
+</div></section>
+
+<section class="two"><a href="https://youtu.be/gThL2WIX6z4"><img src="dheel.jpg" width="1200" height="675" alt="Title picture of the film DHEEL: shadow puppets under a sky of paper kites" loading="lazy"></a>
+<div><h2>DHEEL</h2><p>A father teaches his daughter to fly a kite: hold on, then give slack. Years later it is her turn to let go. One word is spoken in the whole film, twice.</p>
+<p>2D, in the style of a shadow-puppet theatre. No video model at all: every frame is drawn by program code, so the figures never change by accident. Voice and music come from AI tools.</p>
+<p class="links"><a href="https://youtu.be/gThL2WIX6z4">Watch the film, 1 min 46</a><a href="https://youtu.be/QOj7PFzAdSc">Watch how it was made</a></p></div></section>
+
+<section><h2>Shorter work</h2><p>Explainers and reels timed to a voiceover, in English and Hindi: <a href="../motion/">see the samples</a>.</p>
+<p class="note">Both films are Omair’s own projects, made for film festivals and not for a client. The people in them do not exist, and the stories are fiction.</p></section>
+</main></body></html>
