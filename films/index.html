@@ -18,8 +18,9 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:7px 22px;margin:22px 0;max-wi
 .steps{margin-top:26px;border-top:1px solid var(--line)}.row{display:grid;grid-template-columns:1fr minmax(0,420px);gap:40px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
 .row p{margin:0}.row q{font-family:Georgia,serif;font-size:21px;line-height:1.45;quotes:none}.row small{display:block;color:var(--dim);font-size:15px;margin-top:8px}
 .two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:center}
+.open{display:grid;grid-template-columns:repeat(2,minmax(0,340px));gap:48px;margin-top:26px}.open figure{margin:0}.open video{width:100%;aspect-ratio:9/16;background:var(--deep)}figcaption{margin-top:12px;color:var(--dim);font-size:16px}figcaption b{color:var(--cloth);font-weight:600}
 .note{color:var(--dim);font-size:15.5px}
-@media(max-width:780px){main{padding:40px 18px 56px}section{margin-top:60px}.film,.two{grid-template-columns:minmax(0,1fr);gap:26px}.top{grid-template-areas:"h" "v" "i";grid-template-rows:none}.film video{max-width:380px}.row{grid-template-columns:minmax(0,1fr);gap:14px}.faces{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:780px){main{padding:40px 18px 56px}section{margin-top:60px}.film,.two{grid-template-columns:minmax(0,1fr);gap:26px}.top{grid-template-areas:"h" "v" "i";grid-template-rows:none}.film video{max-width:380px}.open{grid-template-columns:minmax(0,380px);gap:34px}.row{grid-template-columns:minmax(0,1fr);gap:14px}.faces{grid-template-columns:repeat(2,1fr)}}
 </style></head><body><main>
 <section class="film top"><header><h1>Short films made with AI, from the first line to the final mix</h1>
 <p class="lead">Directed by Omair in Maharashtra, India. Claude for the script, the edit and the code; Runway for pictures and clips; ElevenLabs for voice, music and sound. Languages: Urdu, Hindi, Marathi and English.</p></header>
@@ -34,6 +35,11 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:7px 22px;margin:22px 0;max-wi
 <p>Friends take a photo at dinner, and the photo carries the name of the restaurant. Their friends see it, write to the owner, and come for dinner too.</p>
 <dl><dt>Status</dt><dd>a sample, not a client job. The restaurant Saffron Lane and all the people are invented</dd><dt>Format</dt><dd>21 seconds, vertical, made to work without sound</dd><dt>Moving shots</dt><dd>three clips made in Runway, each from a finished still</dd><dt>Name, phones, captions</dt><dd>drawn by program code, so the name is spelled right in every frame, and a new restaurant name needs no new clip</dd><dt>Sound</dt><dd>laughter and phone pings from the clips, music calculated by code</dd><dt>Cost</dt><dd>562 Runway credits</dd></dl>
 <p class="note">Written, drawn and cut with Claude. The app that makes such frames is part of the story, not a real product.</p></div></section>
+
+<section id="openings"><h2>The same ad with two other openings</h2>
+<p>People decide in the first seconds whether they keep watching, so an ad is worth testing with more than one opening. Here only the first two and a half seconds are new. The rest of the film stays, and the new openings needed no new clip and no credits.</p>
+<div class="open"><figure><video controls preload="none" playsinline poster="ad-2.jpg" src="ad-opening-2.mp4"></video><figcaption><b>A question.</b> “Great photo. Which restaurant?” The friends ask, and nobody can answer. 19 seconds.</figcaption></figure>
+<figure><video controls preload="none" playsinline poster="ad-3.jpg" src="ad-opening-3.mp4"></video><figcaption><b>A comparison.</b> “Same photo. Only one has your name.” The line runs across the picture and shows both. 17 seconds.</figcaption></figure></div></section>
 
 <section><h2>The same man in every shot</h2>
 <p>One approved picture of the grandfather goes into every later prompt as a reference, with the same words for his cap, beard and shirt. Pictures are cheap and clips are not, so a shot becomes a clip only after its picture is right.</p>
