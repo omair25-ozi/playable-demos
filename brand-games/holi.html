@@ -36,7 +36,7 @@ function readHash(){const q=new URLSearchParams(location.hash.slice(1)),n=(q.get
 /* ---- layout ---- */
 let S=1,H=760,D=1,shopY,wallY=92,wins=[],house,paint,pg,cells,covered,total;
 function layer(h){const c=document.createElement('canvas');c.width=W*D*S;c.height=h*D*S;const x=c.getContext('2d');x.scale(D*S,D*S);return[c,x]}
-function layout(){const iw=innerWidth,ih=innerHeight;D=Math.min(devicePixelRatio||1,2);H=Math.max(660,Math.min(860,W*ih/iw));S=Math.min(iw/W,ih/H);
+function layout(){const iw=Math.max(innerWidth,120),ih=Math.max(innerHeight,200);D=Math.min(devicePixelRatio||1,2);H=Math.max(660,Math.min(860,W*ih/iw));S=Math.min(iw/W,ih/H);
   cv.width=W*S*D;cv.height=H*S*D;cv.style.width=W*S+'px';cv.style.height=H*S+'px';document.documentElement.style.setProperty('--gw',W*S+'px');
   shopY=H-212;wins=[];const p=(shopY-wallY-14)/3,wh=Math.min(104,p-36);
   for(let r=0;r<3;r++)for(let c=0;c<3;c++)wins.push({x:W/2+(c-1)*116,y:wallY+26+r*p+(p-wh)/2-6,w:72,h:wh,who:null});
@@ -147,7 +147,7 @@ cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();throwAt
 document.addEventListener('visibilitychange',()=>{last=0;if(A)document.hidden?A.suspend():A.resume()});
 addEventListener('resize',()=>{layout();if(st!=='play')draw()});addEventListener('hashchange',()=>{readHash();layout()});
 function idle(dt){t+=dt;if(st==='idle'){next-=dt;for(const w of wins){const q=w.who;if(q){q.life-=dt;q.up+=((q.life>.16?1:0)-q.up)*Math.min(1,dt*12);if(q.life<-.1)w.who=null}}if(next<0){next=.9;spawn();const f=wins.find(w=>w.who&&w.who.k==='kid');if(f)f.who.k='man'}}}
-function frame(n){frames++;const dt=last?Math.min(.05,(n-last)/1000):0;last=n;if(!document.hidden){if(st==='play'){step(dt);drum()}else idle(dt);soft(dt);draw()}requestAnimationFrame(frame)}
+function frame(n){requestAnimationFrame(frame);frames++;const dt=last?Math.min(.05,(n-last)/1000):0;last=n;if(!document.hidden){if(st==='play'){step(dt);drum()}else idle(dt);soft(dt);draw()}}
 readHash();layout();[[70,160],[330,250],[120,400],[300,470]].forEach((p,i)=>splat(p[0],p[1],34,COL[i]));requestAnimationFrame(frame);
 let thrown=0,frames=0;window.__g={start,get n(){return[thrown,frames]},get s(){return{st,t,pct:pct(),hits,who:wins.map(w=>w.who&&[w.x,w.y+w.h/2,w.who.k,w.who.hit,w.who.up]),S,H}},throwAt,step,soft,draw,poster};
 </script></body></html>
