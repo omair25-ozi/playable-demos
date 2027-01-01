@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Small browser games with your client's name on them | Mohammed Omair</title>
+<meta name="description" content="A 40 second Holi game for brands. Type a shop's name and see it in the game. ₹15,000 per game for agencies in India.">
+<meta property="og:title" content="A Holi game with your client's name on the shop"><meta property="og:description" content="Type the name, pick the colour, play it."><meta property="og:image" content="https://omair25-ozi.github.io/playable-demos/brand-games/holi.jpg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#9fd3da;color:#2a1b2e;font:18px/1.55 "Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:1060px;margin:auto;padding:40px 24px 72px}.hero{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:56px;align-items:start}
+h1{font-size:clamp(34px,4.6vw,54px);line-height:1.05;font-weight:900;letter-spacing:-1px;margin:14px 0 16px;text-wrap:balance}h2{font-size:27px;line-height:1.2;font-weight:900;margin:0 0 12px}p{margin:0 0 14px;max-width:34em}
+iframe{display:block;width:100%;height:760px;max-height:92vh;min-height:620px;border:0;border-radius:26px;background:#bfe3e6;box-shadow:0 12px 0 rgba(42,27,46,.16)}
+form{background:#fdfaf1;border-radius:20px;padding:22px;margin:26px 0 0;max-width:470px}label{display:block;font-weight:700;font-size:16px;margin:0 0 14px}input[type=text]{display:block;width:100%;font:inherit;font-size:18px;padding:11px 13px;border:2px solid #2a1b2e;border-radius:11px;background:#fff;color:inherit;margin-top:5px}
+.c{display:flex;gap:10px;flex-wrap:wrap;margin:5px 0 16px;border:0;padding:0}.c legend{font-weight:700;font-size:16px;padding:0;margin-bottom:6px}.c input{position:absolute;opacity:0}.c span{display:block;width:44px;height:44px;border-radius:50%;border:3px solid #fdfaf1;outline:2px solid transparent;cursor:pointer}.c label{margin:0}.c input:checked+span{outline-color:#2a1b2e}.c input:focus-visible+span{outline:3px solid #2583e0}
+button{font:inherit;font-weight:800;min-height:50px;border:0;border-radius:12px;padding:0 20px;background:#2a1b2e;color:#fff;cursor:pointer}button:focus-visible,input[type=text]:focus-visible,a:focus-visible{outline:3px solid #2583e0;outline-offset:2px}
+#m{font-size:15px;margin:10px 0 0;min-height:1.5em}section{margin-top:64px;background:#fdfaf1;border-radius:22px;padding:34px}.two{display:grid;grid-template-columns:1fr 1fr;gap:44px}ul{margin:0;padding-left:20px}li{margin:0 0 8px}a{color:inherit;font-weight:700}
+@media(max-width:860px){main{padding:22px 16px 48px}.hero,.two{grid-template-columns:minmax(0,1fr);gap:26px}section{padding:24px 20px;margin-top:36px}iframe{height:82vh}}
+</style></head><body><main>
+<div class="hero"><div><h1>A Holi game with your client's name on the shop</h1>
+<p>40 seconds, in the phone's browser, nothing to install. Players paint the house, win your client's offer, and send a picture of their wall to friends. The client's name is in that picture.</p>
+<form id="f"><label>Client's name<input type="text" id="b" maxlength="22" autocomplete="off" placeholder="Motipak Mithai (invented)"></label>
+<label>What players win<input type="text" id="p" maxlength="26" autocomplete="off" placeholder="20% off"></label>
+<fieldset class="c"><legend>Brand colour</legend></fieldset><button>Show it in the game</button> <button type="button" id="l">Copy link</button><p id="m" role="status"></p></form></div>
+<iframe id="g" src="holi.html" title="Holi game, playable" allow="web-share; autoplay"></iframe></div>
+<section class="two"><div><h2>₹15,000 per game</h2><p>For agencies in India. Half before I start, half when the game is ready. You set your own price for your client.</p><ul><li>Client's logo, colours, products, offer text and codes</li><li>One web file you can put on any website</li><li>Tested on phone and computer sizes</li><li>Two rounds of changes</li></ul></div>
+<div><h2>Good to know</h2><ul><li>The same code is shown to everyone who wins. Single-use codes need the client's own shop system and are quoted apart.</li><li>The sample stores nothing about players. Collecting names or numbers is quoted apart.</li><li>Holi is on 22 or 23 March 2027, depending on the calendar. Eid and cricket season versions can use other scenes.</li><li>Names typed here are only a preview for you. Please share it only with the client.</li></ul></div></section>
+<section><h2>Who makes it</h2><p>Mohammed Omair, Maharashtra. I build small browser games with the help of AI tools. More to play: <a href="../">five short game ads</a>, <a href="../loom/">a weaving puzzle</a> and <a href="../letters/">a letter game</a>.</p><p>This sample is my own work, not a client job. To ask for one, reply to my email or write to me on <a href="https://www.linkedin.com/in/omair-mohammed-44b7015a">LinkedIn</a>.</p></section>
+</main><script>
+const $=i=>document.getElementById(i),C={c2185b:'Pink',d32f2f:'Red',f2c230:'Yellow','1f7a4d':'Green','1f5fbf':'Blue','5b2a86':'Purple'};
+document.querySelector('.c').insertAdjacentHTML('beforeend',Object.entries(C).map(([c,n],i)=>'<label><input type="radio" name="c" value="'+c+'" aria-label="'+n+'"'+(i?'':' checked')+'><span style="background:#'+c+'"></span></label>').join(''));
+const hash=()=>'#'+new URLSearchParams({b:$('b').value.trim(),p:$('p').value.trim(),c:document.querySelector('[name=c]:checked').value});
+const q=new URLSearchParams(location.hash.slice(1));if(q.get('b')){$('b').value=q.get('b').slice(0,22);$('p').value=(q.get('p')||'').slice(0,26);const r=document.querySelector('[name=c][value="'+(q.get('c')||'').replace(/[^0-9a-f]/g,'')+'"]');if(r)r.checked=true;$('g').src='holi.html'+hash()}
+function show(){$('g').contentWindow.location.replace(new URL('holi.html'+hash(),location.href));$('m').textContent='The shop now says '+($('b').value.trim()||'Motipak Mithai')+'.'}
+$('f').onsubmit=e=>{e.preventDefault();show();if(innerWidth<861)$('g').scrollIntoView({behavior:'smooth'})};document.querySelectorAll('[name=c]').forEach(r=>r.onchange=show);
+$('l').onclick=async()=>{const u=new URL('holi.html'+hash(),location.href).href;try{await navigator.clipboard.writeText(u);$('m').textContent='Link copied. It opens the game with this name.'}catch(e){$('m').textContent=u}};
+</script></body></html>
